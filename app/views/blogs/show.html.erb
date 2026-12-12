@@ -1,0 +1,30 @@
+<h1>タスクの詳細</h1>
+
+<p id="notice"><%= notice %></p>
+
+<p>
+  <strong>タスク名：</strong>
+  <%= @blog.title %>
+</p>
+
+<p>
+  <strong>自分用の期限：</strong>
+  <%= @blog.personal_deadline&.strftime("%Y年%m月%d日 %H:%M") %>
+</p>
+
+<p>
+  <strong>本来の期限：</strong>
+  <%= @blog.start_time&.strftime("%Y年%m月%d日 %H:%M") %>
+</p>
+
+<p>
+  <strong>タスクの詳細：</strong>
+  <%= @blog.content %>
+</p>
+
+<%= link_to "編集する", edit_blog_path(@blog.id) %>
+
+<%= button_to "削除する", blog_path(@blog.id), method: :delete %>
+
+<%= link_to "カレンダーに戻る", blogs_path %>
+<%= link_to "To Do一覧に戻る", list_blogs_path %>

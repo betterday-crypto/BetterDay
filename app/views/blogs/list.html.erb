@@ -1,0 +1,118 @@
+<h1>To Do一覧</h1>
+
+<% if notice.present? %>
+  <p><%= notice %></p>
+<% end %>
+
+<% if alert.present? %>
+  <p><%= alert %></p>
+<% end %>
+
+<%= link_to "タスクを登録する", new_blog_path %>
+
+<p>未完了：<%= @incomplete_blogs.size %>件</p>
+<p>完了済み：<%= @completed_blogs.size %>件</p>
+
+
+<!-- 未完了のタスク -->
+
+<h2>未完了のタスク</h2>
+
+<% @incomplete_blogs.each do |blog| %>
+
+  <div class="incomplete-task">
+
+    <h3><%= blog.title %></h3>
+
+    <p>
+      自分用の期限：
+      <%= blog.personal_deadline&.strftime("%Y/%m/%d %H:%M") %>
+    </p>
+
+    <p>
+      本来の期限：
+      <%= blog.start_time&.strftime("%Y/%m/%d %H:%M") %>
+    </p>
+
+    <% if blog.personal_deadline.present? && Time.current > blog.personal_deadline %>
+      <p>自分用の期限を過ぎています。</p>
+    <% end %>
+
+    <% if blog.start_time.present? && Time.current > blog.start_time %>
+      <p>本来の期限を過ぎています。</p>
+    <% end %>
+
+    <%= link_to "詳細", blog_path(blog.id) %>
+
+    <%= link_to "編集", edit_blog_path(blog.id) %>
+
+    <%= button_to "完了する", complete_blog_path(blog.id), method: :patch %>
+
+  </div>
+
+  <hr>
+
+<% end %>
+
+<% if @incomplete_blogs.empty? %>
+  <p>未完了のタスクはありません。</p>
+<% end %>
+
+
+<!-- 完了済みのタスク -->
+
+<h2>完了済みのタスク</h2>
+
+<% @completed_blogs.each do |blog| %>
+
+  <div class="completed-task">
+
+    <h3><%= blog.title %></h3>
+
+    <p>
+      自分用の期限：
+      <%= blog.personal_deadline&.strftime("%Y/%m/%d %H:%M") %>
+    </p>
+
+    <p>
+      本来の期限：
+      <%= blog.start_time&.strftime("%Y/%m/%d %H:%M") %>
+    </p>
+
+    <p>
+      完了日時：
+      <%= blog.completed_at.strftime("%Y/%m/%d %H:%M") %>
+    </p>
+
+    <% if blog.personal_deadline_achieved? %>
+      <p>自分用の期限：達成！</p>
+    <% else %>
+      <p>自分用の期限：未達成</p>
+    <% end %>
+
+    <% if blog.actual_deadline_achieved? %>
+      <p>本来の期限：達成！</p>
+    <% else %>
+      <p>本来の期限：未達成</p>
+    <% end %>
+
+    <%= link_to "詳細", blog_path(blog.id) %>
+
+    <%= button_to "完了を取り消す", uncomplete_blog_path(blog.id), method: :patch %>
+
+  </div>
+
+  <hr>
+
+<% end %>
+
+<% if @completed_blogs.empty? %>
+  <p>完了済みのタスクはありません。</p>
+<% end %>
+
+
+<!-- ページ遷移 -->
+
+<%= link_to "カレンダーを見る", blogs_path %>
+
+<%= link_to "マイページへ戻る", user_path(current_user.id) %>

@@ -1,0 +1,24 @@
+<h1>Not To Doを編集する</h1>
+
+<%= form_for @tweet do |f| %>
+
+  <div class="field">
+    <%= f.label :body, "後悔した出来事" %>
+    <%= f.text_area :body %>
+  </div>
+
+  <div class="field">
+    <%= f.label :if_action, "もし、" %>
+    <%= f.text_field :if_action %>
+  </div>
+
+  <div class="field">
+    <%= f.label :then_action, "代わりに、" %>
+    <%= f.text_field :then_action %>
+  </div>
+
+  <%= f.submit "編集内容を保存する" %>
+
+<% end %>
+
+<%= link_to "Not To Doページへ", tweets_path %>

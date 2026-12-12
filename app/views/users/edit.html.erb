@@ -1,0 +1,22 @@
+<h1>BIG GOAL設定</h1>
+
+<p>あなたが本当に達成したい目標は何ですか？</p>
+
+<%= form_for @user, url: user_path(@user.id), method: :patch do |f| %>
+
+  <% if @user.errors.any? %>
+    <% @user.errors.full_messages.each do |message| %>
+      <p><%= message %></p>
+    <% end %>
+  <% end %>
+
+  <div class="field">
+    <%= f.label :big_goal, "BIG GOAL" %>
+    <%= f.text_area :big_goal, placeholder: "達成したい目標を入力してください" %>
+  </div>
+
+  <%= f.submit "保存する" %>
+
+<% end %>
+
+<%= link_to "マイページに戻る", user_path(@user.id) %>

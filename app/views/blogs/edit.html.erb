@@ -1,0 +1,38 @@
+<h1>タスクを編集</h1>
+
+<%= form_with(model: @blog, local: true) do |form| %>
+
+  <% if @blog.errors.any? %>
+    <% @blog.errors.full_messages.each do |message| %>
+      <p><%= message %></p>
+    <% end %>
+  <% end %>
+
+  <div class="title">
+    <%= form.label :title, "タスク名" %>
+    <%= form.text_field :title %>
+  </div>
+
+  <div class="personal_deadline">
+    <%= form.label :personal_deadline, "自分用の期限" %>
+    <%= form.datetime_select :personal_deadline %>
+  </div>
+
+  <div class="time">
+    <%= form.label :start_time, "本来の期限" %>
+    <%= form.datetime_select :start_time %>
+  </div>
+
+  <div class="content">
+    <%= form.label :content, "タスクの詳細・メモ" %>
+    <%= form.text_area :content %>
+  </div>
+
+  <div class="submit">
+    <%= form.submit "編集内容を保存する" %>
+  </div>
+
+<% end %>
+
+<%= link_to "カレンダーに戻る", blogs_path %>
+<%= link_to "To Do一覧に戻る", list_blogs_path %>

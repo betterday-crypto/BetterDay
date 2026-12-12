@@ -1,0 +1,123 @@
+<% if current_user && current_user.big_goal.present? %>
+  <h2>MY BIG GOAL</h2>
+  <p><%= current_user.big_goal %></p>
+<% end %>
+
+<h1>Not To Do</h1>
+<p>今日一日を振り返って、明日のルールに</p>
+
+<!-- 登録成功時のメッセージ -->
+<% if notice.present? %>
+  <p><%= notice %></p>
+<% end %>
+
+
+<h2>今日のNot To Do</h2>
+
+<% @tweets.each do |t| %>
+
+  <p><%= t.reflection %></p>
+
+  <p>IF：<%= t.if_action %></p>
+  <p>THEN：<%= t.then_action %></p>
+
+  <% if t.status == 1 %>
+    <p>達成できた！</p>
+  <% elsif t.status == 2 %>
+    <p>達成できなかった</p>
+  <% else %>
+    <p>まだ達成状況が記録されていません</p>
+  <% end %>
+
+  <!-- 達成・未達成ボタン -->
+    <%= button_to "達成できた！",
+        achieve_tweet_path(t),
+        method: :patch %>
+
+    <%= button_to "達成できなかった",
+        fail_tweet_path(t),
+        method: :patch %>
+
+  <% end %>
+
+<% if @tweets.empty? %>
+  <p>今日のNot To Doは設定されていません。</p>
+<% end %>
+
+<h2>
+  <%= @tweet.persisted? ? "明日のNot To Doを編集する" : "明日のNot To Doを設定する" %>
+</h2>
+
+<% if @tweet.persisted? %>
+  <p>すでに登録されています。内容を直して更新できます。</p>
+<% end %>
+
+<%= form_for @tweet do |f| %>
+
+  <div class="field">
+    <%= f.label :reflection, "今日、後悔した行動は？" %>
+    <%= f.text_area :reflection, id: "tweet_reflection", placeholder: "自分で入力（明日やめることを入力）" %>
+    
+    <div class="preset-list">
+      <% ["スマホの使いすぎ", "無意識の間食", "夜更かし", "時間の浪費"].each do |item| %>
+        <button type="button" class="preset-btn" data-target="tweet_reflection" data-value="<%= item %>">
+          <%= item %>
+        </button>
+      <% end %>
+    </div>
+  </div>
+
+  <div class="field">
+    <%= f.label :if_action, "もし" %>
+    <%= f.text_field :if_action, id: "tweet_if_action", placeholder: "入力" %>
+    <%= f.label :if_action, "なったら" %>
+  </div>
+
+  <div class="field">
+    <%= f.label :then_action, "かわりに" %><br>
+    <%= f.text_field :then_action, id: "tweet_then_action", placeholder: "自分で入力、または下から選択" %>
+
+    <div class="preset-list">
+      <% ["水を一口飲む", "腹筋10回", "深呼吸する", "窓の外を10秒見る", "本を1ページ読む", "好きな曲を一曲", "5分散歩する", "歯を磨く"].each do |action| %>
+        <button type="button" class="preset-btn" data-target="tweet_then_action" data-value="<%= action %>">
+          <%= action %>
+        </button>
+      <% end %>
+    </div>
+  </div>
+
+  <br>
+
+  <%= f.submit(@tweet.persisted? ? "明日のNot To Doを更新する" : "明日のNot To Doを登録する") %>
+
+<% end %>
+
+<h2>達成したNot To Do</h2>
+<% if @past_tweets.empty? %>
+  <p>まだ達成できたNot To Doはありません。</p>
+<% else %>
+  <% @past_tweets.each do |t| %>
+    <div>
+      <p>日付：<%= t.target_date %></p>
+      <p>やめたこと：<%= t.reflection.presence || t.body %></p>
+      <p>IF：<%= t.if_action %></p>
+      <p>THEN：<%= t.then_action %></p>
+    </div>
+    <hr>
+  <% end %>
+<% end %>
+
+<script>
+  document.addEventListener("click", function (event) {
+    const btn = event.target.closest(".preset-btn");
+    if (!btn) return;
+
+    const input = document.getElementById(btn.dataset.target);
+    if (input) {
+      input.value = btn.dataset.value;
+      input.focus();
+    }
+  });
+</script>
+
+<%= link_to "マイページへ", user_path(current_user.id) %>

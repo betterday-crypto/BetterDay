@@ -1,0 +1,119 @@
+<h1>users</h1>
+<p>名前 : <%= @user.name %></p>
+<p>メールアドレス : <%= @user.email %></p>
+<p>プロフィール : <%= @user.profile %></p>
+<% if @user.image.attached? %>
+     <%= image_tag  @user.image, size: '250x200'%>
+<% end %>
+
+<% if current_user.id == @user.id %>
+  <%= link_to "編集する", edit_user_registration_path %>
+<% end %>
+
+<h2>MY BIG GOAL</h2>
+
+<% if @user.big_goal.present? %>
+
+  <p><%= @user.big_goal %></p>
+
+<% else %>
+
+  <p>まだBIG GOALが設定されていません。</p>
+
+<% end %>
+
+<%= link_to "BIG GOALを設定・変更する", edit_user_path(@user.id) %>
+
+<h2>今日のNot To Do</h2>
+
+<% @tweets.each do |t| %>
+
+
+  <p>IF:<%= t.if_action %></p>
+  <p>THEN:<%= t.then_action %></p>
+
+  <% if t.status == 1 %>
+    <p>達成済み！</p>
+  <% elsif t.status == 2 %>
+    <p>未達成</p>
+  <% else %>
+    <p>まだ記録されていません</p>
+  <% end %>
+
+<% end %>
+
+<% if @tweets.empty? %>
+  <p>今日のNot To Doは設定されていません。</p>
+<% end %>
+
+<%= link_to "Not To Doページへ", tweets_path %>
+
+
+<h2>今日が期限のタスク</h2>
+
+<% @blogs.each do |blog| %>
+
+  <div class="today-task">
+
+    <p>
+      <%= link_to blog.title, blog_path(blog.id) %>
+    </p>
+
+    <% if blog.personal_deadline&.to_date == Date.current %>
+      <p class="personal-task">
+        自分用の期限：
+        <%= blog.personal_deadline.strftime("%H:%M") %>
+      </p>
+    <% end %>
+
+    <% if blog.start_time&.to_date == Date.current %>
+      <p class="actual-task">
+        本来の期限：
+        <%= blog.start_time.strftime("%H:%M") %>
+      </p>
+    <% end %>
+
+  </div>
+
+<% end %>
+
+<% if @blogs.empty? %>
+  <p>今日が期限のタスクはありません。</p>
+<% end %>
+
+<%= link_to "カレンダーを見る", blogs_path %>
+
+
+<h2>直近のタスク</h2>
+
+<% @upcoming_blogs.each do |blog| %>
+
+  <div class="upcoming-task">
+
+    <h3>
+      <%= link_to blog.title, blog_path(blog.id) %>
+    </h3>
+
+    <p>
+      自分用の期限：
+      <%= blog.personal_deadline&.strftime("%m/%d %H:%M") %>
+    </p>
+
+    <p>
+      本来の期限：
+      <%= blog.start_time&.strftime("%m/%d %H:%M") %>
+    </p>
+
+    <% if blog.personal_deadline.present? && Time.current > blog.personal_deadline %>
+      <p>自分用の期限を過ぎています。</p>
+    <% end %>
+
+  </div>
+
+<% end %>
+
+<% if @upcoming_blogs.empty? %>
+  <p>直近のタスクはありません。</p>
+<% end %>
+
+<%= link_to "To Do一覧を見る", list_blogs_path %>

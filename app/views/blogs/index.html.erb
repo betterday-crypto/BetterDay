@@ -1,0 +1,43 @@
+<h1>カレンダー</h1>
+
+<% if current_user && current_user.big_goal.present? %>
+  <h2>MY BIG GOAL</h2>
+  <p><%= current_user.big_goal %></p>
+<% end %>
+
+
+<p id="notice"><%= notice %></p>
+
+<%= link_to "タスクを登録する", new_blog_path %>
+
+<% if current_user %>
+  <%= link_to "マイページへ", user_path(current_user.id) %>
+<% end %>
+
+<br>
+
+<%= month_calendar do |date| %>
+  <%= date.day %>
+
+  <% @blogs.each do |blog| %>
+
+   <% if blog.personal_deadline&.to_date == date %>
+    <div class="personal-task">
+
+      <% if blog.completed? %>
+        <%= link_to "完了済：自分用：#{blog.title}", blog_path(blog.id) %>
+      <% else %>
+        <%= link_to "自分用：#{blog.title}", blog_path(blog.id) %>
+      <% end %>
+
+    </div>
+  <% end %>
+
+    <% if blog.start_time&.to_date == date %>
+      <div class="actual-task">
+        <%= link_to "本来：#{blog.title}", blog_path(blog.id) %>
+      </div>
+    <% end %>
+
+  <% end %>
+<% end %>

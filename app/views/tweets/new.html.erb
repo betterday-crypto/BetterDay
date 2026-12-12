@@ -1,0 +1,24 @@
+<h1>新規投稿</h1>
+
+<%= form_with model: @tweet do |f| %>
+    <div class="field">
+      <%= f.label :reflection, "今日、後悔した行動は？" %>
+      <%= f.text_area :reflection %>
+    </div>
+
+    <div class="field">
+      <%= f.label :body, "明日のNot To Do" %>
+      <%= f.text_field :body %>
+    </div>
+
+    <div class="field">
+      <%= f.label :if_action, "IF：もし" %>
+      <%= f.text_field :if_action %>
+    </div>
+
+    <div class="field">
+      <%= f.label :then_action, "THEN：代わりに" %>
+      <%= f.text_field :then_action %>
+    </div>
+  <%= f.submit "投稿する" %>
+<% end %>
