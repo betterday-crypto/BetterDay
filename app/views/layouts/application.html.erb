@@ -23,23 +23,26 @@
     <%= javascript_importmap_tags %>
   </head>
 
- <body>
- <header>
-  <h1>BetterDay</h1>
-  <div class="header-list">
-   <ul>
-    <% if user_signed_in? %>
-     <li><%= button_to 'ログアウト', destroy_user_session_path, method: :delete %></li>
-    <% else %>
-     <li><%= link_to "新規登録", new_user_registration_path %></li>
-     <li><%= link_to "ログイン", new_user_session_path %></li>
-    <% end %>
-   </ul>
-  </div>
- </header>
- <main>
-  <%= yield %>
- </main>
-</body>
+  <body>
+    <header class="site-header">
+      <div class="site-header-inner">
+        <h1 class="site-logo"><%= link_to "BetterDay", root_path %></h1>
+        <nav class="header-nav">
+          <ul class="header-list">
+            <% if user_signed_in? %>
+              <li><%= link_to "マイページ", user_path(current_user.id), class: "header-link" %></li>
+              <li><%= button_to 'ログアウト', destroy_user_session_path, method: :delete, class: "header-logout-btn" %></li>
+            <% else %>
+              <li><%= link_to "新規登録", new_user_registration_path, class: "header-link" %></li>
+              <li><%= link_to "ログイン", new_user_session_path, class: "header-link header-link--primary" %></li>
+            <% end %>
+          </ul>
+        </nav>
+      </div>
+    </header>
 
+    <main>
+      <%= yield %>
+    </main>
+  </body>
 </html>

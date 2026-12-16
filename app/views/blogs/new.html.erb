@@ -1,38 +1,56 @@
-<h1>タスクを登録</h1>
+<div class="blogs-new-page">
+  <header class="page-header">
+    <h1>ToDoを登録</h1>
+    <p class="page-subtitle">自分用の期限と本来の期限を設定して、計画的に進めよう</p>
+  </header>
 
-<%= form_with(model: @blog, local: true) do |form| %>
+  <section class="card-section">
+    <%= form_with(model: @blog, local: true, html: { class: "blog-form" }) do |form| %>
+      <% if @blog.errors.any? %>
+        <div class="error-box">
+          <% @blog.errors.full_messages.each do |message| %>
+            <p class="error-message"><%= message %></p>
+          <% end %>
+        </div>
+      <% end %>
 
-  <% if @blog.errors.any? %>
-    <% @blog.errors.full_messages.each do |message| %>
-      <p><%= message %></p>
+      <div class="field title">
+        <%= form.label :title, "タイトル", class: "field-label" %>
+        <%= form.text_field :title, class: "form-input", placeholder: "例：レポートの構成をまとめる" %>
+      </div>
+
+      <div class="field personal_deadline">
+        <%= form.label :personal_deadline, "自分の期限", class: "field-label" %>
+        <div class="date-select-group">
+          <%= form.date_select :personal_deadline %>
+        </div>
+      </div>
+
+      <div class="field time">
+        <%= form.label :start_time, "本来の期限", class: "field-label" %>
+        <div class="date-select-group">
+          <%= form.date_select :start_time %>
+        </div>
+      </div>
+
+      <div class="field content">
+        <%= form.label :content, "タスクのメモ", class: "field-label" %>
+        <%= form.text_area :content, class: "form-textarea", placeholder: "進め方や補足メモなど" %>
+      </div>
+
+      <div class="field priority">
+        <%= form.label :priority, "優先順位", class: "field-label" %>
+        <%= form.select :priority, [["高", 1], ["中", 2], ["低", 3]], {}, class: "form-select" %>
+      </div>
+
+      <div class="submit">
+        <%= form.submit "登録", class: "btn-submit" %>
+      </div>
     <% end %>
-  <% end %>
+  </section>
 
-  <div class="title">
-    <%= form.label :title, "タスク名" %>
-    <%= form.text_field :title %>
-  </div>
-
-  <div class="personal_deadline">
-    <%= form.label :personal_deadline, "自分用の期限" %>
-    <%= form.datetime_select :personal_deadline %>
-  </div>
-
-  <div class="time">
-    <%= form.label :start_time, "本来の期限" %>
-    <%= form.datetime_select :start_time %>
-  </div>
-
-  <div class="content">
-    <%= form.label :content, "タスクの詳細・メモ" %>
-    <%= form.text_area :content %>
-  </div>
-
-  <div class="submit">
-    <%= form.submit "タスクを登録する" %>
-  </div>
-
-<% end %>
-
-<%= link_to "カレンダーに戻る", blogs_path %>
-<%= link_to "To Do一覧に戻る", list_blogs_path %>
+  <nav class="footer-nav">
+    <%= link_to "To Do一覧へ", list_blogs_path, class: "btn-secondary-action" %>
+    <%= link_to "カレンダーへ", blogs_path, class: "btn-secondary-action" %>
+  </nav>
+</div>

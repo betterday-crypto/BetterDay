@@ -6,7 +6,7 @@ class TweetsController < ApplicationController
   end
 
   def index
-    @tweets = current_user.tweets.where(target_date: Date.current)
+    @tweets = current_user.tweets.where(target_date: Date.current, status: 0)
     @tweet = current_user.tweets.find_by(target_date: Date.current.tomorrow) || Tweet.new
     @past_tweets = current_user.tweets.where(status: 1).order(target_date: :desc, created_at: :desc)
   end
@@ -17,10 +17,10 @@ class TweetsController < ApplicationController
     @tweet.target_date = Date.current.tomorrow
 
     if @tweet.save
-     redirect_to tweets_path, notice: "明日のNot To Doを登録しました！"
+     redirect_to tweets_path, notice: "明日のNot To Doを登録しました"
     else
       @tweets = current_user.tweets.where(
-        target_date: Date.current
+        target_date: Date.current, status: 0
       )
       @past_tweets = current_user.tweets.where(status: 1).order(target_date: :desc, created_at: :desc)
       render :index, status: :unprocessable_entity
@@ -43,7 +43,7 @@ class TweetsController < ApplicationController
     if @tweet.save
       redirect_to tweets_path, notice: "明日のNot To Doを更新しました！"
     else
-      @tweets = current_user.tweets.where(target_date: Date.current)
+      @tweets = current_user.tweets.where(target_date: Date.current, status: 0)
       @past_tweets = current_user.tweets.where(status: 1).order(target_date: :desc, created_at: :desc)
       render :index, status: :unprocessable_entity
     end

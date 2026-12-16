@@ -1,0 +1,182 @@
+.blogs-new-page,
+.blogs-new-page *,
+.blogs-new-page *::before,
+.blogs-new-page *::after {
+  box-sizing: border-box;
+}
+
+.blogs-new-page {
+  max-width: 760px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 24px 16px 64px;
+  color: #263230;
+  line-height: 1.65;
+}
+
+/* ページ見出し */
+.blogs-new-page .page-header {
+  margin-bottom: 18px;
+}
+
+.blogs-new-page .page-header h1 {
+  margin: 0 0 4px;
+  font-size: 24px;
+  color: #295254;
+}
+
+.blogs-new-page .page-subtitle {
+  margin: 0;
+  font-size: 13.5px;
+  color: #5f6d69;
+}
+
+/* フォームカード */
+.blogs-new-page .card-section {
+  background-color: #ffffff;
+  border: 1px solid #e4dfd3;
+  border-radius: 16px;
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 14px rgba(38, 50, 48, 0.04);
+}
+
+/* エラー表示 */
+.blogs-new-page .error-box {
+  background-color: #f6e3e1;
+  border: 1px solid #e3b9b5;
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin-bottom: 18px;
+}
+
+.blogs-new-page .error-message {
+  margin: 0 0 4px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #8f3b34;
+}
+
+.blogs-new-page .error-message:last-child {
+  margin-bottom: 0;
+}
+
+/* 入力フィールド */
+.blogs-new-page .field {
+  margin-bottom: 18px;
+}
+
+.blogs-new-page .field-label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #263230;
+}
+
+.blogs-new-page .form-input,
+.blogs-new-page .form-textarea,
+.blogs-new-page .form-select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #d7d0c2;
+  border-radius: 10px;
+  background-color: #faf8f3;
+  color: #263230;
+  font-size: 14px;
+  font-family: inherit;
+}
+
+.blogs-new-page .form-textarea {
+  min-height: 96px;
+  resize: vertical;
+}
+
+.blogs-new-page .form-select {
+  max-width: 220px;
+  cursor: pointer;
+}
+
+.blogs-new-page .form-input:focus,
+.blogs-new-page .form-textarea:focus,
+.blogs-new-page .form-select:focus,
+.blogs-new-page .date-select-group select:focus {
+  outline: none;
+  border-color: #295254;
+  background-color: #ffffff;
+}
+
+/* date_select の年・月・日プルダウン */
+.blogs-new-page .date-select-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.blogs-new-page .date-select-group select {
+  padding: 8px 10px;
+  border: 1px solid #d7d0c2;
+  border-radius: 10px;
+  background-color: #faf8f3;
+  color: #263230;
+  font-size: 14px;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+/* 登録ボタン */
+.blogs-new-page .submit {
+  margin-top: 22px;
+}
+
+.blogs-new-page .btn-submit {
+  background-color: #295254;
+  color: #ffffff;
+  border: none;
+  border-radius: 12px;
+  padding: 11px 26px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.blogs-new-page .btn-submit:hover {
+  background-color: #1f4042;
+}
+
+/* フッターナビ */
+.blogs-new-page .footer-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.blogs-new-page .btn-secondary-action {
+  display: inline-block;
+  padding: 8px 15px;
+  border-radius: 10px;
+  background-color: #ffffff;
+  color: #295254;
+  border: 1px solid #d5cfc2;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.blogs-new-page .btn-secondary-action:hover {
+  background-color: #faf8f3;
+  border-color: #8aa792;
+}
+
+@media (min-width: 768px) {
+  .blogs-new-page {
+    padding: 32px 24px 72px;
+  }
+
+  .blogs-new-page .card-section {
+    padding: 24px;
+  }
+}

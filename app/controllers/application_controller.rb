@@ -9,19 +9,17 @@ class ApplicationController < ActionController::Base
 
   protected
     def configure_permitted_parameters
-      
-      devise_parameter_sanitizer.permit(:sign_up, keys: [:name, :image])
-      
-      devise_parameter_sanitizer.permit(:account_update, keys: [:name, :profile, :image])
-    end
+    devise_parameter_sanitizer.permit(:sign_up, keys: [:name, :image, :avatar])
+    devise_parameter_sanitizer.permit(:account_update, keys: [:name, :profile, :image, :avatar])
+  end
 
-    def after_sign_in_path_for(resource)
-        user_path(resource)
-      end
+  def after_sign_in_path_for(resource)
+    user_path(resource)
+  end
 
-    def after_sign_up_path_for(resource)
-      user_path(resource)
-    end
+  def after_sign_up_path_for(resource)
+    user_path(resource)
+  end
 
 end
 

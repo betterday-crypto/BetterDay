@@ -14,10 +14,10 @@ class BlogsController < ApplicationController
   end
 
   def create
-    @blog = current_user.blogs.build(blog_parameter)
+    @blog = current_user.blogs.build(blog_params)
 
     if @blog.save
-      redirect_to blogs_path, notice: "タスクを登録しました"
+      redirect_to list_blogs_path, notice: "タスクを登録しました"
     else
       render :new, status: :unprocessable_entity
     end
@@ -35,8 +35,8 @@ class BlogsController < ApplicationController
 
   def update
     @blog = current_user.blogs.find(params[:id])
-    if @blog.update(blog_parameter)
-      redirect_to blogs_path, notice: "編集しました"
+    if @blog.update(blog_params)
+      redirect_to list_blogs_path, notice: "編集しました"
     else
       render 'edit'
     end
@@ -70,11 +70,11 @@ class BlogsController < ApplicationController
   def list
     @incomplete_blogs = current_user.blogs
       .where(completed_at: nil)
-      .order(:personal_deadline)
+      .order(priority: :asc, personal_deadline: :asc, created_at: :desc)
 
     @completed_blogs = current_user.blogs
       .where.not(completed_at: nil)
-      .order(completed_at: :desc)
+      .order(priority: :asc, completed_at: :desc)
   end
 
   private
@@ -86,5 +86,9 @@ class BlogsController < ApplicationController
       :start_time,
       :personal_deadline
     )
+  end
+
+  def blog_params
+    params.require(:blog).permit(:title, :personal_deadline, :start_time, :content, :priority)
   end
 end

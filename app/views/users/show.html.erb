@@ -1,119 +1,161 @@
-<h1>users</h1>
-<p>名前 : <%= @user.name %></p>
-<p>メールアドレス : <%= @user.email %></p>
-<p>プロフィール : <%= @user.profile %></p>
-<% if @user.image.attached? %>
-     <%= image_tag  @user.image, size: '250x200'%>
-<% end %>
-
-<% if current_user.id == @user.id %>
-  <%= link_to "編集する", edit_user_registration_path %>
-<% end %>
-
-<h2>MY BIG GOAL</h2>
-
-<% if @user.big_goal.present? %>
-
-  <p><%= @user.big_goal %></p>
-
-<% else %>
-
-  <p>まだBIG GOALが設定されていません。</p>
-
-<% end %>
-
-<%= link_to "BIG GOALを設定・変更する", edit_user_path(@user.id) %>
-
-<h2>今日のNot To Do</h2>
-
-<% @tweets.each do |t| %>
-
-
-  <p>IF:<%= t.if_action %></p>
-  <p>THEN:<%= t.then_action %></p>
-
-  <% if t.status == 1 %>
-    <p>達成済み！</p>
-  <% elsif t.status == 2 %>
-    <p>未達成</p>
-  <% else %>
-    <p>まだ記録されていません</p>
-  <% end %>
-
-<% end %>
-
-<% if @tweets.empty? %>
-  <p>今日のNot To Doは設定されていません。</p>
-<% end %>
-
-<%= link_to "Not To Doページへ", tweets_path %>
-
-
-<h2>今日が期限のタスク</h2>
-
-<% @blogs.each do |blog| %>
-
-  <div class="today-task">
-
-    <p>
-      <%= link_to blog.title, blog_path(blog.id) %>
-    </p>
-
-    <% if blog.personal_deadline&.to_date == Date.current %>
-      <p class="personal-task">
-        自分用の期限：
-        <%= blog.personal_deadline.strftime("%H:%M") %>
-      </p>
-    <% end %>
-
-    <% if blog.start_time&.to_date == Date.current %>
-      <p class="actual-task">
-        本来の期限：
-        <%= blog.start_time.strftime("%H:%M") %>
-      </p>
-    <% end %>
-
+<div class="users-show-page">
+  <div class="page-header">
+    <h1>マイページ</h1>
   </div>
 
-<% end %>
+  <!-- コンパクトなアカウントバー -->
+<section class="profile-card">
+  <div class="profile-top">
+    <div class="profile-user">
+      <div class="profile-avatar">
+        <% if @user.image.attached? %>
+          <%= image_tag @user.image, class: "profile-avatar-img", alt: "#{@user.name}のアイコン" %>
+        <% else %>
+          <%= @user.name.present? ? @user.name.slice(0, 1).upcase : "U" %>
+        <% end %>
+      </div>
+      <div class="profile-info">
+        <div class="profile-name-row">
+          <h2 class="profile-name"><%= @user.name %></h2>
+          <span class="profile-email"><%= @user.email %></span>
+        </div>
+        <% if @user.profile.present? %>
+          <p class="bio-text"><%= @user.profile %></p>
+        <% end %>
+      </div>
+    </div>
 
-<% if @blogs.empty? %>
-  <p>今日が期限のタスクはありません。</p>
-<% end %>
-
-<%= link_to "カレンダーを見る", blogs_path %>
-
-
-<h2>直近のタスク</h2>
-
-<% @upcoming_blogs.each do |blog| %>
-
-  <div class="upcoming-task">
-
-    <h3>
-      <%= link_to blog.title, blog_path(blog.id) %>
-    </h3>
-
-    <p>
-      自分用の期限：
-      <%= blog.personal_deadline&.strftime("%m/%d %H:%M") %>
-    </p>
-
-    <p>
-      本来の期限：
-      <%= blog.start_time&.strftime("%m/%d %H:%M") %>
-    </p>
-
-    <% if blog.personal_deadline.present? && Time.current > blog.personal_deadline %>
-      <p>自分用の期限を過ぎています。</p>
+    <% if current_user.id == @user.id %>
+      <div class="profile-actions">
+        <%= link_to "プロフィール編集", edit_user_registration_path, class: "btn-outline" %>
+      </div>
     <% end %>
+  </div>
+</section>
 
+  <!-- MY BIG GOAL（一番目立つ主役バナー） -->
+  <section class="big-goal-card">
+    <div class="big-goal-header">
+      <span class="big-goal-tag">MY BIG GOAL</span>
+      <h2><%= link_to "編集", edit_user_path(@user.id), class: "big-goal-edit-link" %></h2>
+    </div>
+
+    <% if @user.big_goal.present? %>
+      <p class="big-goal-text"><%= @user.big_goal %></p>
+    <% else %>
+      <p class="big-goal-empty">まだBIG GOALが設定されていません。</p>
+    <% end %>
+  </section>
+
+  <!-- 2カラムエリア：今日のNot To Do ＆ 今日が期限のToDo -->
+  <div class="dashboard-grid">
+    <!-- 今日のNot To Do -->
+    <section class="dashboard-card">
+      <div class="card-header">
+        <h2><%= link_to "今日のNot To Do", tweets_path, class: "section-title-link" %></h2>
+        <%= link_to "記録・一覧へ →", tweets_path, class: "card-more-link" %>
+      </div>
+
+      <div class="card-body">
+        <% @tweets.each do |t| %>
+          <div class="not-todo-item">
+            <div class="if-then-row">
+              <span class="rule-badge rule-badge--if">IF</span>
+              <p class="rule-text"><%= t.if_action %></p>
+            </div>
+            <div class="if-then-row">
+              <span class="rule-badge rule-badge--then">THEN</span>
+              <p class="rule-text"><%= t.then_action %></p>
+            </div>
+
+            <div class="status-row">
+              <% if t.status == 1 %>
+                <p class="status-badge status-badge--achieved">達成済み！</p>
+              <% elsif t.status == 2 %>
+                <p class="status-badge status-badge--failed">未達成</p>
+              <% else %>
+                <p class="status-badge status-badge--pending">まだ記録されていません</p>
+              <% end %>
+            </div>
+          </div>
+        <% end %>
+
+        <% if @tweets.empty? %>
+          <p class="empty-message">今日のNot To Doは設定されていません。</p>
+        <% end %>
+      </div>
+    </section>
+
+    <!-- 今日が期限のToDo -->
+    <section class="dashboard-card">
+      <div class="card-header">
+        <h2>今日が期限のToDo</h2>
+        <%= link_to "カレンダーを見る →", blogs_path, class: "card-more-link" %>
+      </div>
+
+      <div class="card-body">
+        <% @blogs.each do |blog| %>
+          <div class="today-task">
+            <p class="task-title">
+              <%= link_to blog.title, blog_path(blog.id) %>
+            </p>
+
+            <div class="deadline-list">
+              <% if blog.personal_deadline&.to_date == Date.current %>
+                <p class="personal-task">
+                  自分用の期限（今日）
+                </p>
+              <% end %>
+
+              <% if blog.start_time&.to_date == Date.current %>
+                <p class="actual-task">
+                  本来の期限（今日）
+                </p>
+              <% end %>
+            </div>
+          </div>
+        <% end %>
+
+        <% if @blogs.empty? %>
+          <p class="empty-message">今日が期限のタスクはありません。</p>
+        <% end %>
+      </div>
+    </section>
   </div>
 
-<% end %>
+  <!-- 直近のタスク -->
+  <section class="dashboard-card upcoming-section">
+    <div class="card-header">
+      <h2>直近のタスク</h2>
+      <%= link_to "To Do一覧を見る →", list_blogs_path, class: "card-more-link" %>
+    </div>
 
-<% if @upcoming_blogs.empty? %>
-  <p>直近のタスクはありません。</p>
-<% end %>
+    <div class="upcoming-grid">
+      <% @upcoming_blogs.each do |blog| %>
+        <div class="upcoming-task">
+          <h3>
+            <%= link_to blog.title, blog_path(blog.id) %>
+          </h3>
 
-<%= link_to "To Do一覧を見る", list_blogs_path %>
+          <div class="upcoming-deadlines">
+            <p class="deadline-chip deadline-chip--personal">
+              自分用の期限：<%= blog.personal_deadline&.strftime("%m/%d") %>
+            </p>
+
+            <p class="deadline-chip deadline-chip--actual">
+              本来の期限：<%= blog.start_time&.strftime("%m/%d") %>
+            </p>
+          </div>
+
+          <% if blog.personal_deadline.present? && Time.current > blog.personal_deadline %>
+            <p class="overdue-warning">自分用の期限を過ぎています。</p>
+          <% end %>
+        </div>
+      <% end %>
+    </div>
+
+    <% if @upcoming_blogs.empty? %>
+      <p class="empty-message">直近のタスクはありません。</p>
+    <% end %>
+  </section>
+</div>

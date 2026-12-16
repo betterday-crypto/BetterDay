@@ -1,0 +1,278 @@
+.blogs-calendar-page,
+.blogs-calendar-page *,
+.blogs-calendar-page *::before,
+.blogs-calendar-page *::after {
+  box-sizing: border-box;
+}
+
+.blogs-calendar-page {
+  max-width: 1020px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 24px 16px 64px;
+  color: #263230;
+  line-height: 1.65;
+}
+
+/* ページ見出し */
+.blogs-calendar-page .page-header {
+  margin-bottom: 18px;
+}
+
+.blogs-calendar-page .page-header h1 {
+  margin: 0;
+  font-size: 24px;
+  color: #295254;
+}
+
+/* MY BIG GOAL バナー */
+.blogs-calendar-page .goal-banner {
+  background: linear-gradient(135deg, #295254 0%, #3d6b6d 100%);
+  color: #ffffff;
+  border-radius: 16px;
+  padding: 18px 22px;
+  margin-bottom: 20px;
+  box-shadow: 0 8px 20px rgba(41, 82, 84, 0.12);
+}
+
+.blogs-calendar-page .goal-tag {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background-color: rgba(213, 207, 177, 0.24);
+  color: #efeada;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.blogs-calendar-page .goal-banner h2 {
+  margin: 6px 0 4px;
+  font-size: 13px;
+  color: #e4dfd3;
+  font-weight: 600;
+}
+
+.blogs-calendar-page .goal-text {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+/* 通知メッセージ */
+.blogs-calendar-page .notice-banner {
+  background-color: #e4f0e7;
+  border: 1px solid #b9d4c0;
+  color: #255237;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 13.5px;
+  font-weight: 600;
+  margin: 0 0 18px;
+}
+
+/* アクションボタン群 */
+.blogs-calendar-page .action-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.blogs-calendar-page .btn-primary-action,
+.blogs-calendar-page .btn-secondary-action {
+  display: inline-block;
+  padding: 8px 16px;
+  border-radius: 10px;
+  font-size: 13.5px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.blogs-calendar-page .btn-primary-action {
+  background-color: #295254;
+  color: #ffffff;
+  border: 1px solid #295254;
+}
+
+.blogs-calendar-page .btn-primary-action:hover {
+  background-color: #1f4042;
+  border-color: #1f4042;
+}
+
+.blogs-calendar-page .btn-secondary-action {
+  background-color: #ffffff;
+  color: #295254;
+  border: 1px solid #d5cfc2;
+}
+
+.blogs-calendar-page .btn-secondary-action:hover {
+  background-color: #faf8f3;
+  border-color: #8aa792;
+}
+
+/* カレンダーカード */
+.blogs-calendar-page .calendar-card {
+  background-color: #ffffff;
+  border: 1px solid #e4dfd3;
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 4px 14px rgba(38, 50, 48, 0.04);
+}
+
+/* simple_calendar ヘッダー（月移動ナビ） */
+.blogs-calendar-page .simple-calendar .calendar-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.blogs-calendar-page .simple-calendar .calendar-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: #295254;
+}
+
+.blogs-calendar-page .simple-calendar .calendar-heading a {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: 8px;
+  background-color: #faf8f3;
+  border: 1px solid #d5cfc2;
+  color: #295254;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.blogs-calendar-page .simple-calendar .calendar-heading a:hover {
+  background-color: #295254;
+  color: #ffffff;
+  border-color: #295254;
+}
+
+/* カレンダーテーブル */
+.blogs-calendar-page .simple-calendar .table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.blogs-calendar-page .simple-calendar thead th {
+  background-color: #faf8f3;
+  color: #295254;
+  font-size: 12.5px;
+  font-weight: 700;
+  text-align: center;
+  padding: 10px 4px;
+  border: 1px solid #e4dfd3;
+}
+
+.blogs-calendar-page .simple-calendar tbody td {
+  vertical-align: top;
+  height: 104px;
+  padding: 6px;
+  border: 1px solid #ece7dc;
+  background-color: #ffffff;
+}
+
+/* 前月・翌月・今日 */
+.blogs-calendar-page .simple-calendar .prev-month,
+.blogs-calendar-page .simple-calendar .next-month {
+  background-color: #faf8f3;
+  color: #9aa5a2;
+}
+
+.blogs-calendar-page .simple-calendar .today {
+  background-color: #eff5f0;
+}
+
+.blogs-calendar-page .simple-calendar .today .calendar-day-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background-color: #295254;
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.blogs-calendar-page .calendar-day-number {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #3d4d49;
+  margin-bottom: 4px;
+}
+
+/* 日付内の予定チップ */
+.blogs-calendar-page .calendar-entries {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.blogs-calendar-page .calendar-entry {
+  display: block;
+  padding: 2px 6px;
+  border-radius: 6px;
+  font-size: 11.5px;
+  font-weight: 600;
+  text-decoration: none;
+  background-color: #dfece3;
+  color: #2f5e42;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: opacity 0.15s ease;
+}
+
+.blogs-calendar-page .calendar-entry:hover {
+  opacity: 0.85;
+}
+
+/* 期限種別ごとの色分け（entry[:css_class] があればそちらも活用可能） */
+.blogs-calendar-page .calendar-entry.personal-deadline,
+.blogs-calendar-page .calendar-entry.deadline-chip--personal {
+  background-color: #dfece3;
+  color: #2f5e42;
+}
+
+.blogs-calendar-page .calendar-entry.actual-deadline,
+.blogs-calendar-page .calendar-entry.deadline-chip--actual {
+  background-color: #f3e6dc;
+  color: #8f4f32;
+}
+
+/* 日曜・土曜の見出しをさりげなく色分け */
+.blogs-calendar-page .simple-calendar thead th:first-child {
+  color: #9e4b45;
+}
+
+.blogs-calendar-page .simple-calendar thead th:last-child {
+  color: #3b6982;
+}
+
+/* スマホ表示調整 */
+@media (max-width: 640px) {
+  .blogs-calendar-page .calendar-card {
+    padding: 12px 8px;
+  }
+
+  .blogs-calendar-page .simple-calendar tbody td {
+    height: 78px;
+    padding: 4px;
+  }
+
+  .blogs-calendar-page .calendar-entry {
+    font-size: 10.5px;
+    padding: 2px 4px;
+  }
+}

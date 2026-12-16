@@ -1,0 +1,219 @@
+.top-page,
+.top-page *,
+.top-page *::before,
+.top-page *::after {
+  box-sizing: border-box;
+}
+
+.top-page {
+  max-width: 960px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 24px 16px 56px;
+  color: #263230;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+/* ヒーローセクション */
+.top-page .hero {
+  background: linear-gradient(145deg, #295254 0%, #3d6b6d 100%);
+  color: #ffffff;
+  border-radius: 20px;
+  padding: 36px 24px;
+  margin-bottom: 28px;
+  box-shadow: 0 10px 24px rgba(41, 82, 84, 0.14);
+}
+
+.top-page .hero-tag {
+  display: inline-block;
+  margin: 0 0 12px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background-color: rgba(213, 207, 177, 0.22);
+  color: #efeada;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.top-page .hero h1 {
+  margin: 0 0 14px;
+  font-size: 26px;
+  line-height: 1.35;
+  color: #ffffff;
+}
+
+.top-page .hero-lead {
+  margin: 0 0 24px;
+  max-width: 680px;
+  font-size: 15px;
+  color: #f3f1ea;
+}
+
+.top-page .hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+/* ボタン */
+.top-page .btn-primary,
+.top-page .btn-secondary {
+  display: inline-block;
+  padding: 12px 20px;
+  border-radius: 10px;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 14px;
+  transition: transform 0.15s ease, opacity 0.15s ease, background-color 0.15s ease;
+}
+
+.top-page .btn-primary {
+  background-color: #d5cfb1;
+  color: #1f3a3b;
+}
+
+.top-page .btn-primary:hover {
+  background-color: #e3dec5;
+  transform: translateY(-1px);
+}
+
+.top-page .btn-secondary {
+  background-color: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.top-page .btn-secondary:hover {
+  background-color: rgba(255, 255, 255, 0.24);
+  transform: translateY(-1px);
+}
+
+/* 共通セクションカード */
+.top-page .target-users,
+.top-page .features,
+.top-page .how-to-start {
+  background-color: #ffffff;
+  border: 1px solid #e4dfd3;
+  border-radius: 16px;
+  padding: 24px 20px;
+  margin-bottom: 24px;
+  box-shadow: 0 4px 14px rgba(38, 50, 48, 0.04);
+}
+
+.top-page h2 {
+  margin: 0 0 16px;
+  font-size: 20px;
+  color: #295254;
+  border-left: 4px solid #8aa792;
+  padding-left: 12px;
+}
+
+/* こんな人におすすめ */
+.top-page .target-users ul {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.top-page .target-users li {
+  margin-bottom: 8px;
+  color: #374340;
+}
+
+.top-page .target-users li:last-child {
+  margin-bottom: 0;
+}
+
+/* このサイトでできること */
+.top-page .features-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+.top-page .feature-card {
+  background-color: #faf8f3;
+  border: 1px solid #ece7dc;
+  border-radius: 14px;
+  padding: 18px;
+}
+
+.top-page .feature-card h3 {
+  margin: 0 0 8px;
+  font-size: 16px;
+  color: #295254;
+}
+
+.top-page .feature-card p {
+  margin: 0 0 10px;
+  font-size: 14px;
+  color: #3d4845;
+}
+
+.top-page .feature-card ul {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 13.5px;
+  color: #4d5956;
+}
+
+.top-page .feature-card li {
+  margin-bottom: 5px;
+}
+
+.top-page .feature-card li:last-child {
+  margin-bottom: 0;
+}
+
+/* まずはここから */
+.top-page .how-to-start ol {
+  margin: 0 0 20px;
+  padding-left: 22px;
+}
+
+.top-page .how-to-start li {
+  margin-bottom: 8px;
+  font-size: 14.5px;
+  color: #374340;
+}
+
+.top-page .how-to-start li:last-child {
+  margin-bottom: 0;
+}
+
+.top-page .bottom-cta {
+  margin-top: 12px;
+}
+
+/* タブレット・PC表示（768px以上） */
+@media (min-width: 768px) {
+  .top-page {
+    padding: 36px 24px 72px;
+  }
+
+  .top-page .hero {
+    padding: 48px 40px;
+    margin-bottom: 32px;
+  }
+
+  .top-page .hero h1 {
+    font-size: 34px;
+  }
+
+  .top-page .hero-lead {
+    font-size: 16px;
+  }
+
+  .top-page .target-users,
+  .top-page .features,
+  .top-page .how-to-start {
+    padding: 28px 32px;
+    margin-bottom: 28px;
+  }
+
+  .top-page .features-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+}

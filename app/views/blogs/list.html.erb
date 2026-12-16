@@ -1,118 +1,122 @@
-<h1>To Do一覧</h1>
+<div class="blogs-list-page">
+  <header class="page-header">
+    <div>
+      <h1>To Do一覧</h1>
+      <p class="page-subtitle">二段階の期限を意識しながら、ひとつずつ進めていこう</p>
+    </div>
+    <%= link_to "新規ToDo", new_blog_path, class: "btn-primary-action" %>
+  </header>
 
-<% if notice.present? %>
-  <p><%= notice %></p>
-<% end %>
+  <% if notice.present? %>
+    <p class="notice-banner"><%= notice %></p>
+  <% end %>
 
-<% if alert.present? %>
-  <p><%= alert %></p>
-<% end %>
+  <% if alert.present? %>
+    <p class="alert-banner"><%= alert %></p>
+  <% end %>
 
-<%= link_to "タスクを登録する", new_blog_path %>
-
-<p>未完了：<%= @incomplete_blogs.size %>件</p>
-<p>完了済み：<%= @completed_blogs.size %>件</p>
-
-
-<!-- 未完了のタスク -->
-
-<h2>未完了のタスク</h2>
-
-<% @incomplete_blogs.each do |blog| %>
-
-  <div class="incomplete-task">
-
-    <h3><%= blog.title %></h3>
-
-    <p>
-      自分用の期限：
-      <%= blog.personal_deadline&.strftime("%Y/%m/%d %H:%M") %>
-    </p>
-
-    <p>
-      本来の期限：
-      <%= blog.start_time&.strftime("%Y/%m/%d %H:%M") %>
-    </p>
-
-    <% if blog.personal_deadline.present? && Time.current > blog.personal_deadline %>
-      <p>自分用の期限を過ぎています。</p>
-    <% end %>
-
-    <% if blog.start_time.present? && Time.current > blog.start_time %>
-      <p>本来の期限を過ぎています。</p>
-    <% end %>
-
-    <%= link_to "詳細", blog_path(blog.id) %>
-
-    <%= link_to "編集", edit_blog_path(blog.id) %>
-
-    <%= button_to "完了する", complete_blog_path(blog.id), method: :patch %>
-
+  <!-- 件数サマリー -->
+  <div class="summary-bar">
+    <div class="summary-item">
+      <span class="summary-label">未完了</span>
+      <span class="summary-value"><%= @incomplete_blogs.size %><small>件</small></span>
+    </div>
+    <div class="summary-item">
+      <span class="summary-label">完了済み</span>
+      <span class="summary-value summary-value--done"><%= @completed_blogs.size %><small>件</small></span>
+    </div>
   </div>
 
-  <hr>
+  <!-- 未完了のタスク -->
+  <section class="card-section">
+    <h2 class="section-heading">未完了のタスク</h2>
 
-<% end %>
+    <% if @incomplete_blogs.any? %>
+      <div class="task-list">
+        <% @incomplete_blogs.each do |blog| %>
+          <div class="task-card incomplete-task">
+            <div class="task-card-top">
+              <h3 class="task-title">
+                <%= blog.title %>
+                <span class="priority-badge priority-badge--<%= blog.priority %>">
+                  優先度：<%= blog.priority_label %>
+                </span>
+              </h3>
+            </div>
 
-<% if @incomplete_blogs.empty? %>
-  <p>未完了のタスクはありません。</p>
-<% end %>
+            <div class="deadline-meta">
+              <p class="deadline-line">
+                <span class="chip chip--personal">自分用の期限</span>
+                <span><%= blog.personal_deadline&.strftime("%Y/%m/%d") || "未設定" %></span>
+              </p>
+              <p class="deadline-line">
+                <span class="chip chip--actual">本来の期限</span>
+                <span><%= blog.start_time&.strftime("%Y/%m/%d") || "未設定" %></span>
+              </p>
+            </div>
 
+            <% if blog.personal_deadline.present? && Time.current > blog.personal_deadline %>
+              <p class="overdue-alert">自分用の期限を過ぎています。</p>
+            <% end %>
 
-<!-- 完了済みのタスク -->
+            <% if blog.start_time.present? && Time.current > blog.start_time %>
+              <p class="overdue-alert">本来の期限を過ぎています。</p>
+            <% end %>
 
-<h2>完了済みのタスク</h2>
-
-<% @completed_blogs.each do |blog| %>
-
-  <div class="completed-task">
-
-    <h3><%= blog.title %></h3>
-
-    <p>
-      自分用の期限：
-      <%= blog.personal_deadline&.strftime("%Y/%m/%d %H:%M") %>
-    </p>
-
-    <p>
-      本来の期限：
-      <%= blog.start_time&.strftime("%Y/%m/%d %H:%M") %>
-    </p>
-
-    <p>
-      完了日時：
-      <%= blog.completed_at.strftime("%Y/%m/%d %H:%M") %>
-    </p>
-
-    <% if blog.personal_deadline_achieved? %>
-      <p>自分用の期限：達成！</p>
+            <div class="task-actions">
+              <%= button_to "完了", complete_blog_path(blog.id), method: :patch, class: "btn-complete" %>
+              <%= link_to "詳細", blog_path(blog.id), class: "btn-ghost" %>
+              <%= link_to "編集", edit_blog_path(blog.id), class: "btn-ghost" %>
+            </div>
+          </div>
+        <% end %>
+      </div>
     <% else %>
-      <p>自分用の期限：未達成</p>
+      <p class="empty-text">未完了のタスクはありません。</p>
     <% end %>
+  </section>
 
-    <% if blog.actual_deadline_achieved? %>
-      <p>本来の期限：達成！</p>
+  <!-- 完了済みのタスク -->
+  <section class="card-section">
+    <h2 class="section-heading">完了済みのタスク</h2>
+
+    <% if @completed_blogs.any? %>
+      <div class="task-list">
+        <% @completed_blogs.each do |blog| %>
+          <div class="task-card completed-task">
+            <h3 class="task-title"><%= blog.title %></h3>
+
+            <div class="achievement-badges">
+              <% if blog.personal_deadline_achieved? %>
+                <span class="result-badge result-badge--achieved">自分用の期限：達成</span>
+              <% else %>
+                <span class="result-badge result-badge--unachieved">自分用の期限：未達成</span>
+              <% end %>
+
+              <% if blog.actual_deadline_achieved? %>
+                <span class="result-badge result-badge--achieved">本来の期限：達成</span>
+              <% else %>
+                <span class="result-badge result-badge--unachieved">本来の期限：未達成</span>
+              <% end %>
+            </div>
+
+            <div class="task-actions">
+              <%= link_to "詳細", blog_path(blog.id), class: "btn-ghost" %>
+              <%= button_to "完了を取り消す", uncomplete_blog_path(blog.id), method: :patch, class: "btn-uncomplete" %>
+            </div>
+          </div>
+        <% end %>
+      </div>
     <% else %>
-      <p>本来の期限：未達成</p>
+      <p class="empty-text">完了済みのタスクはありません。</p>
     <% end %>
+  </section>
 
-    <%= link_to "詳細", blog_path(blog.id) %>
-
-    <%= button_to "完了を取り消す", uncomplete_blog_path(blog.id), method: :patch %>
-
-  </div>
-
-  <hr>
-
-<% end %>
-
-<% if @completed_blogs.empty? %>
-  <p>完了済みのタスクはありません。</p>
-<% end %>
-
-
-<!-- ページ遷移 -->
-
-<%= link_to "カレンダーを見る", blogs_path %>
-
-<%= link_to "マイページへ戻る", user_path(current_user.id) %>
+  <!-- ページ遷移 -->
+  <nav class="footer-nav">
+    <%= link_to "カレンダーへ", blogs_path, class: "btn-secondary-action" %>
+    <% if current_user %>
+      <%= link_to "マイページへ", user_path(current_user.id), class: "btn-secondary-action" %>
+    <% end %>
+  </nav>
+</div>

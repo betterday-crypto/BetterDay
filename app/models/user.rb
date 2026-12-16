@@ -10,4 +10,5 @@ class User < ApplicationRecord
   validates :profile, length: { maximum: 200 }
   has_many :likes, dependent: :destroy
   has_many :liked_tweets, through: :likes, source: :tweet
+  has_one_attached :avatar
 end

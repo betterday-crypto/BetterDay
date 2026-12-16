@@ -1,30 +1,60 @@
-<h1>タスクの詳細</h1>
+<div class="blogs-show-page">
+  <header class="page-header">
+    <h1>タスクの詳細</h1>
+    <p class="page-subtitle">期限とメモの内容を確認しよう</p>
+  </header>
 
-<p id="notice"><%= notice %></p>
+  <% if notice.present? %>
+    <p id="notice" class="notice-banner"><%= notice %></p>
+  <% end %>
 
-<p>
-  <strong>タスク名：</strong>
-  <%= @blog.title %>
-</p>
+  <section class="card-section detail-card">
+    <div class="detail-header">
+      <span class="detail-label">タスク名</span>
+      <div class="detail-title-row">
+        <h2 class="detail-title"><%= @blog.title %></h2>
+        <% if @blog.respond_to?(:priority_label) && @blog.priority_label.present? %>
+          <span class="priority-badge priority-badge--<%= @blog.priority %>">
+            優先度：<%= @blog.priority_label %>
+          </span>
+        <% end %>
+      </div>
+    </div>
 
-<p>
-  <strong>自分用の期限：</strong>
-  <%= @blog.personal_deadline&.strftime("%Y年%m月%d日 %H:%M") %>
-</p>
+    <div class="deadline-grid">
+      <div class="deadline-box">
+        <span class="chip chip--personal">自分用の期限</span>
+        <p class="deadline-value">
+          <%= @blog.personal_deadline&.strftime("%Y年%m月%d日 %H:%M") || "未設定" %>
+        </p>
+      </div>
 
-<p>
-  <strong>本来の期限：</strong>
-  <%= @blog.start_time&.strftime("%Y年%m月%d日 %H:%M") %>
-</p>
+      <div class="deadline-box">
+        <span class="chip chip--actual">本来の期限</span>
+        <p class="deadline-value">
+          <%= @blog.start_time&.strftime("%Y年%m月%d日 %H:%M") || "未設定" %>
+        </p>
+      </div>
+    </div>
 
-<p>
-  <strong>タスクの詳細：</strong>
-  <%= @blog.content %>
-</p>
+    <div class="content-box">
+      <span class="detail-label">タスクの詳細</span>
+      <p class="content-text"><%= @blog.content.present? ? @blog.content : "メモはありません。" %></p>
+    </div>
 
-<%= link_to "編集する", edit_blog_path(@blog.id) %>
+    <div class="card-actions">
+      <% if @blog.completed? %>
+        <%= button_to "完了を取り消す", uncomplete_blog_path(@blog.id), method: :patch, class: "btn-uncomplete" %>
+      <% else %>
+        <%= button_to "完了", complete_blog_path(@blog.id), method: :patch, class: "btn-complete" %>
+      <% end %>
+      <%= link_to "編集", edit_blog_path(@blog.id), class: "btn-primary-action" %>
+      <%= button_to "削除", blog_path(@blog.id), method: :delete, class: "btn-danger-action" %>
+    </div>
+  </section>
 
-<%= button_to "削除する", blog_path(@blog.id), method: :delete %>
-
-<%= link_to "カレンダーに戻る", blogs_path %>
-<%= link_to "To Do一覧に戻る", list_blogs_path %>
+  <nav class="footer-nav">
+    <%= link_to "To Do一覧へ", list_blogs_path, class: "btn-secondary-action" %>
+    <%= link_to "カレンダーへ", blogs_path, class: "btn-secondary-action" %>
+  </nav>
+</div>

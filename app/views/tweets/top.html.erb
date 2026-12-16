@@ -1,83 +1,86 @@
-<section class="hero">
-  <p class="hero-tag">妥協しちゃう日も、また明日から整えられる</p>
-  <h1>昨日よりちょっと良い一日を、小さな仕組みでつくる。</h1>
-  <p class="hero-lead">
-    「ついスマホを見て時間が過ぎた」「目標を決めても続かない」——そんな日常のクセを責めるのではなく、
-    小さなルールと見える化で無理なく続けるためのパーソナルスペースです。
-  </p>
-
-  <div class="hero-actions">
-    <%= link_to "Not To Doをはじめる", tweets_path, class: "btn-primary" %>
-    <% if user_signed_in? %>
-      <%= link_to "マイページへ", user_path(current_user.id), class: "btn-secondary" %>
-    <% else %>
-      <%= link_to "ログイン", new_user_session_path, class: "btn-secondary" %>
-      <%= link_to "新規登録", new_user_registration_path, class: "btn-secondary" %>
-    <% end %>
-  </div>
-</section>
-
-<section class="target-users">
-  <h2>こんな人におすすめ</h2>
-  <ul>
-    <li>気づいたらSNSやスマホ、別の作業に時間が経っていたことがある</li>
-    <li>「明日から本気出す」と決めても、途中で妥協して継続できない</li>
-    <li>やらなくてもいいことをやってしまい、本当に大事なことが後回しになる</li>
-  </ul>
-</section>
-
-<section class="features">
-  <h2>このサイトでできること</h2>
-
-  <div class="feature-card">
-    <h3>1. Not To Do（小さな一日ルール）</h3>
-    <p>
-      今日を振り返って「やめたい行動」をひとつだけピックアップ。
-      「もし〜なったら（If）、代わりに〜する（Then）」をかんたんに設定して、明日の小さな目標にします。
+<div class="top-page">
+  <section class="hero">
+    <p class="hero-tag">妥協しちゃう日も、また明日から整えられる</p>
+    <h1>昨日よりちょっと良い一日を、小さな仕組みでつくる。</h1>
+    <p class="hero-lead">
+      「ついスマホを見て時間が過ぎた」「目標を決めても続かない」——そんな日常のクセを責めるのではなく、
+      小さなルールと見える化で無理なく続けるためのパーソナルスペースです。
     </p>
+
+    <div class="hero-actions">
+      <%= link_to "Not To Doをはじめる", tweets_path, class: "btn-primary" %>
+      <% if user_signed_in? %>
+        <%= link_to "マイページへ", user_path(current_user.id), class: "btn-secondary" %>
+      <% else %>
+        <%= link_to "ログイン", new_user_session_path, class: "btn-secondary" %>
+        <%= link_to "新規登録", new_user_registration_path, class: "btn-secondary" %>
+      <% end %>
+    </div>
+  </section>
+
+  <section class="target-users">
+    <h2>こんな人におすすめ</h2>
     <ul>
-      <li>振り返りは1つからでOK（例：トイレでスマホを見て時間切れ、授業中に別の課題へ気を取られる）</li>
-      <li>「代わりにすること」は選択肢から選べるほか、自分で自由に追加も可能</li>
-      <li>達成できた記録を残し、できなかった日も次の日へつなげていける</li>
+      <li>気づいたらSNSやスマホ、別の作業に時間が経ってしまう</li>
+      <li>「明日から本気出す」と決めても、途中で妥協して継続できない</li>
+      <li>やらなくてもいいことをやってしまい、本当に大事なことが後回しになる</li>
     </ul>
-  </div>
+  </section>
 
-  <div class="feature-card">
-    <h3>2. マイページ（大きい目標をいつも手元に）</h3>
-    <p>
-      自分が目指したい「大きい目標」を設定できる場所。
-      開くたびに一番最初に目に入るようにすることで、日々の忙しさや妥協の中でも目標を忘れにくくします。
-    </p>
-  </div>
+  <section class="features">
+    <h2>このサイトでできること</h2>
 
-  <div class="feature-card">
-    <h3>3. カレンダー（自分だけの予定＆目標管理）</h3>
-    <p>
-      完全個人用のカレンダーで、締め切りや目標を自分のペースに合わせて整理できます。
-    </p>
-    <ul>
-      <li>「自分用の締め切り」と「本当の締め切り」の二段階設定で、早めの行動をサポート</li>
-      <li>締め切りを守れたかどうかに応じて色分けなどでわかりやすく表示</li>
-      <li>「一か月の目標」「一週間の目標」は使う・使わないを自由に選択可能</li>
-    </ul>
-  </div>
+    <div class="features-grid">
+      <div class="feature-card">
+        <h3>1. Not To Do（小さな一日ルール）</h3>
+        <p>
+          今日を振り返って「やめたい行動」をひとつだけピックアップ。
+          「もし〜なったら（If）、代わりに〜する（Then）」をかんたんに設定して、明日の小さな目標にします。
+        </p>
+        <ul>
+          <li>振り返りは1つからでOK（例：トイレでスマホを見て時間切れ、授業中に別の課題へ気を取られる）</li>
+          <li>「代わりにすること」は選択肢から選べるほか、自分で自由に追加も可能</li>
+          <li>達成できた記録を残し、できなかった日も次の日へつなげていける</li>
+        </ul>
+      </div>
 
-  <div class="feature-card">
-    <h3>4. ToDoリスト（優先順位がひと目でわかる）</h3>
-    <p>
-      やるべきことを優先順位順に表示。「今なにから手をつければいいか」を迷わず選べるようにします。
-    </p>
-  </div>
-</section>
+      <div class="feature-card">
+        <h3>2. マイページ（大きい目標をいつも手元に）</h3>
+        <p>
+          自分が目指したい「大きい目標」を設定できる場所。
+          開くたびに一番最初に目に入るようにすることで、日々の忙しさや妥協の中でも目標を忘れにくくします。
+        </p>
+      </div>
 
-<section class="how-to-start">
-  <h2>まずはここから</h2>
-  <ol>
-    <li>今日の行動をひとつ振り返って、明日の Not To Do を決める</li>
-    <li>マイページに「大きい目標」を置いて、いつでも見返せるようにする</li>
-    <li>カレンダーやToDoリストで、日々の予定と優先順位を整える</li>
-  </ol>
-  <div class="bottom-cta">
-    <%= link_to "さっそくNot To Doを書いてみる", tweets_path, class: "btn-primary" %>
-  </div>
-</section>
+      <div class="feature-card">
+        <h3>3. カレンダー（自分だけの予定＆目標管理）</h3>
+        <p>
+          完全個人用のカレンダーで、締め切りや目標を自分のペースに合わせて整理できます。
+        </p>
+        <ul>
+          <li>「自分用の締め切り」と「本当の締め切り」の二段階設定で、早めの行動をサポート</li>
+          <li>締め切りを守れたかどうかに応じて色分けなどでわかりやすく表示</li>
+        </ul>
+      </div>
+
+      <div class="feature-card">
+        <h3>4. ToDoリスト（優先順位がひと目でわかる）</h3>
+        <p>
+          やるべきことを優先順位順に表示。「今なにから手をつければいいか」を迷わず選べるようにします。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="how-to-start">
+    <h2>まずはここから</h2>
+    <ol>
+      <li>今日の行動をひとつ振り返って、明日の Not To Do を決める</li>
+      <li>マイページに「大きい目標」を置いて、いつでも見返せるようにする</li>
+      <li>カレンダーやToDoリストで、日々の予定と優先順位を整える</li>
+    </ol>
+    <div class="bottom-cta">
+      <%= link_to "さっそくNot To Doを書いてみる", tweets_path, class: "btn-primary" %>
+    </div>
+  </section>
+</div>

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_11_143605) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_15_070625) do
   create_table "active_storage_attachments", force: :cascade do |t|
     t.string "name", null: false
     t.string "record_type", null: false
@@ -48,6 +48,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_11_143605) do
     t.datetime "personal_deadline"
     t.bigint "user_id"
     t.datetime "completed_at"
+    t.integer "priority", default: 2, null: false
     t.index ["user_id"], name: "index_blogs_on_user_id"
   end
 

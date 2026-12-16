@@ -1,43 +1,36 @@
-<h1>カレンダー</h1>
+<div class="blogs-calendar-page">
+  <header class="page-header">
+    <h1>カレンダー</h1>
+  </header>
 
-<% if current_user && current_user.big_goal.present? %>
-  <h2>MY BIG GOAL</h2>
-  <p><%= current_user.big_goal %></p>
-<% end %>
-
-
-<p id="notice"><%= notice %></p>
-
-<%= link_to "タスクを登録する", new_blog_path %>
-
-<% if current_user %>
-  <%= link_to "マイページへ", user_path(current_user.id) %>
-<% end %>
-
-<br>
-
-<%= month_calendar do |date| %>
-  <%= date.day %>
-
-  <% @blogs.each do |blog| %>
-
-   <% if blog.personal_deadline&.to_date == date %>
-    <div class="personal-task">
-
-      <% if blog.completed? %>
-        <%= link_to "完了済：自分用：#{blog.title}", blog_path(blog.id) %>
-      <% else %>
-        <%= link_to "自分用：#{blog.title}", blog_path(blog.id) %>
-      <% end %>
-
-    </div>
+  <% if current_user && current_user.big_goal.present? %>
+    <section class="goal-banner">
+      <span class="goal-tag">MY BIG GOAL</span>
+      <p class="goal-text"><%= current_user.big_goal %></p>
+    </section>
   <% end %>
 
-    <% if blog.start_time&.to_date == date %>
-      <div class="actual-task">
-        <%= link_to "本来：#{blog.title}", blog_path(blog.id) %>
+  <% if notice.present? %>
+    <p id="notice" class="notice-banner"><%= notice %></p>
+  <% end %>
+
+  <nav class="action-nav">
+    <%= link_to "ToDoを登録", new_blog_path, class: "btn-primary-action" %>
+    <%= link_to "To Do一覧へ", list_blogs_path, class: "btn-secondary-action" %>
+  </nav>
+
+  <section class="calendar-card">
+    <%= month_calendar beginning_of_week: :sunday do |date| %>
+      <div class="calendar-day-number"><%= date.day %></div>
+
+      <div class="calendar-entries">
+        <% @blogs.each do |blog| %>
+          <% entry = blog.calendar_entry_for(date) %>
+          <% if entry.present? %>
+            <%= link_to entry[:label], blog_path(blog.id), class: "calendar-entry #{entry[:css_class]}" %>
+          <% end %>
+        <% end %>
       </div>
     <% end %>
-
-  <% end %>
-<% end %>
+  </section>
+</div>

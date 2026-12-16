@@ -1,0 +1,359 @@
+.blogs-list-page,
+.blogs-list-page *,
+.blogs-list-page *::before,
+.blogs-list-page *::after {
+  box-sizing: border-box;
+}
+
+.blogs-list-page {
+  max-width: 880px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 24px 16px 64px;
+  color: #263230;
+  line-height: 1.65;
+}
+
+/* ページヘッダー */
+.blogs-list-page .page-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.blogs-list-page .page-header h1 {
+  margin: 0 0 4px;
+  font-size: 24px;
+  color: #295254;
+}
+
+.blogs-list-page .page-subtitle {
+  margin: 0;
+  font-size: 13.5px;
+  color: #5f6d69;
+}
+
+/* フラッシュメッセージ */
+.blogs-list-page .notice-banner {
+  background-color: #e4f0e7;
+  border: 1px solid #b9d4c0;
+  color: #255237;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 13.5px;
+  font-weight: 600;
+  margin: 0 0 16px;
+}
+
+.blogs-list-page .alert-banner {
+  background-color: #f6e3e1;
+  border: 1px solid #e3b9b5;
+  color: #8f3b34;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 13.5px;
+  font-weight: 600;
+  margin: 0 0 16px;
+}
+
+/* サマリーバー */
+.blogs-list-page .summary-bar {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.blogs-list-page .summary-item {
+  background-color: #ffffff;
+  border: 1px solid #e4dfd3;
+  border-radius: 14px;
+  padding: 14px 18px;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  box-shadow: 0 2px 8px rgba(38, 50, 48, 0.03);
+}
+
+.blogs-list-page .summary-label {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #525e5b;
+}
+
+.blogs-list-page .summary-value {
+  font-size: 22px;
+  font-weight: 700;
+  color: #295254;
+}
+
+.blogs-list-page .summary-value--done {
+  color: #3f6f51;
+}
+
+.blogs-list-page .summary-value small {
+  font-size: 13px;
+  font-weight: 600;
+  margin-left: 2px;
+}
+
+/* セクションカード */
+.blogs-list-page .card-section {
+  background-color: #ffffff;
+  border: 1px solid #e4dfd3;
+  border-radius: 16px;
+  padding: 20px;
+  margin-bottom: 22px;
+  box-shadow: 0 4px 14px rgba(38, 50, 48, 0.04);
+}
+
+.blogs-list-page .section-heading {
+  margin: 0 0 16px;
+  font-size: 17px;
+  color: #295254;
+  border-left: 4px solid #8aa792;
+  padding-left: 10px;
+}
+
+.blogs-list-page .task-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* タスクカード共通 */
+.blogs-list-page .task-card {
+  background-color: #faf8f3;
+  border: 1px solid #ece7dc;
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.blogs-list-page .incomplete-task {
+  border-left: 4px solid #8aa792;
+}
+
+.blogs-list-page .completed-task {
+  background-color: #f6f8f6;
+  border-color: #e1e8e3;
+}
+
+.blogs-list-page .task-title {
+  margin: 0 0 10px;
+  font-size: 16px;
+  font-weight: 700;
+  color: #263230;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.blogs-list-page .priority-badge {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background-color: #e6ece7;
+  color: #295254;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+/* 優先度ごとの色分け（詳細画面と統一） */
+.blogs-list-page .priority-badge.priority-badge--1 {
+  background-color: #f4e1df;
+  color: #93423b;
+}
+
+.blogs-list-page .priority-badge.priority-badge--2 {
+  background-color: #e6ece7;
+  color: #295254;
+}
+
+.blogs-list-page .priority-badge.priority-badge--3 {
+  background-color: #efece4;
+  color: #687572;
+}
+
+/* 期限表示 */
+.blogs-list-page .deadline-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.blogs-list-page .deadline-line {
+  margin: 0;
+  font-size: 13.5px;
+  color: #3d4d49;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.blogs-list-page .chip {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+.blogs-list-page .chip--personal {
+  background-color: #dfece3;
+  color: #2f5e42;
+}
+
+.blogs-list-page .chip--actual {
+  background-color: #f3e6dc;
+  color: #8f4f32;
+}
+
+/* 期限超過アラート */
+.blogs-list-page .overdue-alert {
+  margin: 8px 0 0;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background-color: #f4e1df;
+  color: #93423b;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+/* 完了済みバッジ */
+.blogs-list-page .achievement-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.blogs-list-page .result-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.blogs-list-page .result-badge--achieved {
+  background-color: #dcece1;
+  color: #2b5c3f;
+}
+
+.blogs-list-page .result-badge--unachieved {
+  background-color: #efece4;
+  color: #687572;
+}
+
+/* アクションボタン・リンク */
+.blogs-list-page .task-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.blogs-list-page .task-actions form {
+  margin: 0;
+}
+
+.blogs-list-page .btn-primary-action,
+.blogs-list-page .btn-secondary-action,
+.blogs-list-page .btn-complete,
+.blogs-list-page .btn-uncomplete,
+.blogs-list-page .btn-ghost {
+  display: inline-block;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+}
+
+.blogs-list-page .btn-primary-action {
+  padding: 9px 16px;
+  background-color: #295254;
+  color: #ffffff;
+  border: 1px solid #295254;
+}
+
+.blogs-list-page .btn-primary-action:hover {
+  background-color: #1f4042;
+}
+
+.blogs-list-page .btn-secondary-action {
+  padding: 8px 15px;
+  background-color: #ffffff;
+  color: #295254;
+  border: 1px solid #d5cfc2;
+}
+
+.blogs-list-page .btn-secondary-action:hover {
+  background-color: #faf8f3;
+  border-color: #8aa792;
+}
+
+.blogs-list-page .btn-complete {
+  padding: 7px 14px;
+  background-color: #295254;
+  color: #ffffff;
+  border: none;
+}
+
+.blogs-list-page .btn-complete:hover {
+  background-color: #1f4042;
+}
+
+.blogs-list-page .btn-uncomplete {
+  padding: 7px 14px;
+  background-color: #ede6dc;
+  color: #5c4b3c;
+  border: none;
+}
+
+.blogs-list-page .btn-uncomplete:hover {
+  opacity: 0.88;
+}
+
+.blogs-list-page .btn-ghost {
+  padding: 6px 12px;
+  background-color: #ffffff;
+  color: #4a5754;
+  border: 1px solid #dcd6c9;
+}
+
+.blogs-list-page .btn-ghost:hover {
+  border-color: #8aa792;
+  color: #295254;
+}
+
+.blogs-list-page .empty-text {
+  margin: 0;
+  font-size: 14px;
+  color: #778380;
+}
+
+/* フッターナビ */
+.blogs-list-page .footer-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+@media (min-width: 768px) {
+  .blogs-list-page {
+    padding: 32px 24px 72px;
+  }
+
+  .blogs-list-page .card-section {
+    padding: 24px;
+  }
+}
