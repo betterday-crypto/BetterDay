@@ -1,0 +1,183 @@
+.user-goal-page,
+.user-goal-page *,
+.user-goal-page *::before,
+.user-goal-page *::after {
+  box-sizing: border-box;
+}
+
+.user-goal-page {
+  max-width: 720px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 24px 16px 64px;
+  color: #263230;
+  line-height: 1.65;
+}
+
+/* ページ見出し */
+.user-goal-page .page-header {
+  margin-bottom: 18px;
+}
+
+.user-goal-page .page-header h1 {
+  margin: 0 0 4px;
+  font-size: 24px;
+  color: #295254;
+}
+
+.user-goal-page .page-subtitle {
+  margin: 0;
+  font-size: 13.5px;
+  color: #5f6d69;
+}
+
+/* カード */
+.user-goal-page .card-section {
+  background-color: #ffffff;
+  border: 1px solid #e4dfd3;
+  border-radius: 16px;
+  padding: 22px;
+  margin-bottom: 18px;
+  box-shadow: 0 4px 14px rgba(38, 50, 48, 0.04);
+}
+
+/* エラー表示 */
+.user-goal-page .error-banner {
+  background-color: #f6e3e1;
+  border: 1px solid #e3b9b5;
+  color: #8f3b34;
+  border-radius: 12px;
+  padding: 12px 14px;
+  margin-bottom: 18px;
+}
+
+.user-goal-page .error-text {
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.user-goal-page .error-text + .error-text {
+  margin-top: 4px;
+}
+
+/* 目標バナー風のヒント帯 */
+.user-goal-page .goal-preview-hint {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  background: linear-gradient(135deg, #295254 0%, #3d6b6d 100%);
+  color: #ffffff;
+  border-radius: 12px;
+  padding: 12px 16px;
+  margin-bottom: 18px;
+}
+
+.user-goal-page .goal-tag {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background-color: rgba(213, 207, 177, 0.24);
+  color: #efeada;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.user-goal-page .hint-text {
+  font-size: 13px;
+  color: #eef3f2;
+}
+
+/* フォーム入力 */
+.user-goal-page .field {
+  margin-bottom: 18px;
+}
+
+.user-goal-page .field-label {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #295254;
+  margin-bottom: 6px;
+}
+
+.user-goal-page .form-textarea {
+  width: 100%;
+  min-height: 120px;
+  padding: 12px 14px;
+  border: 1px solid #d5cfc2;
+  border-radius: 12px;
+  background-color: #faf8f3;
+  color: #263230;
+  font-size: 15px;
+  line-height: 1.6;
+  resize: vertical;
+  transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.user-goal-page .form-textarea:focus {
+  outline: none;
+  background-color: #ffffff;
+  border-color: #295254;
+  box-shadow: 0 0 0 3px rgba(41, 82, 84, 0.12);
+}
+
+/* ボタン */
+.user-goal-page .actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.user-goal-page .btn-submit,
+.user-goal-page .btn-secondary-action {
+  display: inline-block;
+  border-radius: 10px;
+  font-size: 13.5px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.user-goal-page .btn-submit {
+  padding: 10px 22px;
+  background-color: #295254;
+  color: #ffffff;
+  border: 1px solid #295254;
+}
+
+.user-goal-page .btn-submit:hover {
+  background-color: #1f4042;
+  border-color: #1f4042;
+}
+
+.user-goal-page .footer-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.user-goal-page .btn-secondary-action {
+  padding: 8px 16px;
+  background-color: #ffffff;
+  color: #295254;
+  border: 1px solid #d5cfc2;
+}
+
+.user-goal-page .btn-secondary-action:hover {
+  background-color: #faf8f3;
+  border-color: #8aa792;
+}
+
+@media (min-width: 768px) {
+  .user-goal-page {
+    padding: 32px 24px 72px;
+  }
+
+  .user-goal-page .card-section {
+    padding: 26px;
+  }
+}

@@ -46,15 +46,8 @@
   letter-spacing: 0.08em;
 }
 
-.blogs-calendar-page .goal-banner h2 {
-  margin: 6px 0 4px;
-  font-size: 13px;
-  color: #e4dfd3;
-  font-weight: 600;
-}
-
 .blogs-calendar-page .goal-text {
-  margin: 0;
+  margin: 6px 0 0;
   font-size: 18px;
   font-weight: 700;
   color: #ffffff;
@@ -122,7 +115,7 @@
   box-shadow: 0 4px 14px rgba(38, 50, 48, 0.04);
 }
 
-/* simple_calendar ヘッダー（月移動ナビ） */
+/* simple_calendar ヘッダー */
 .blogs-calendar-page .simple-calendar .calendar-heading {
   display: flex;
   flex-wrap: wrap;
@@ -174,15 +167,22 @@
   border: 1px solid #e4dfd3;
 }
 
+.blogs-calendar-page .simple-calendar thead th:first-child {
+  color: #9e4b45;
+}
+
+.blogs-calendar-page .simple-calendar thead th:last-child {
+  color: #3b6982;
+}
+
 .blogs-calendar-page .simple-calendar tbody td {
   vertical-align: top;
-  height: 104px;
+  height: 96px;
   padding: 6px;
   border: 1px solid #ece7dc;
   background-color: #ffffff;
 }
 
-/* 前月・翌月・今日 */
 .blogs-calendar-page .simple-calendar .prev-month,
 .blogs-calendar-page .simple-calendar .next-month {
   background-color: #faf8f3;
@@ -190,7 +190,7 @@
 }
 
 .blogs-calendar-page .simple-calendar .today {
-  background-color: #eff5f0;
+  background-color: #f4f7f5;
 }
 
 .blogs-calendar-page .simple-calendar .today .calendar-day-number {
@@ -209,70 +209,274 @@
   font-size: 12.5px;
   font-weight: 700;
   color: #3d4d49;
-  margin-bottom: 4px;
+  margin-bottom: 6px;
 }
 
-/* 日付内の予定チップ */
-.blogs-calendar-page .calendar-entries {
+/* 視覚バー（タスク名ではなく色のバーで表現） */
+.blogs-calendar-page .calendar-bars {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 5px;
 }
 
-.blogs-calendar-page .calendar-entry {
+.blogs-calendar-page .calendar-status-bar {
   display: block;
-  padding: 2px 6px;
-  border-radius: 6px;
-  font-size: 11.5px;
-  font-weight: 600;
+  width: 100%;
+  height: 7px;
+  border-radius: 999px;
   text-decoration: none;
-  background-color: #dfece3;
-  color: #2f5e42;
-  white-space: nowrap;
+  transition: transform 0.12s ease, opacity 0.15s ease, filter 0.15s ease;
+}
+
+.blogs-calendar-page .calendar-status-bar:hover {
+  transform: scaleY(1.35);
+  filter: brightness(0.95);
+}
+
+/* 6段階の色分け（Blog#calendar_entry_for の既存クラスにも対応） */
+.blogs-calendar-page .badge-personal-done,
+.blogs-calendar-page .is-early-done {
+  background-color: #79c296;
+}
+
+.blogs-calendar-page .badge-actual-done,
+.blogs-calendar-page .is-on-time-done {
+  background-color: #5a9bd4;
+}
+
+.blogs-calendar-page .badge-late-done,
+.blogs-calendar-page .is-late-done {
+  background-color: #9aa5a2;
+}
+
+.blogs-calendar-page .badge-personal-upcoming,
+.blogs-calendar-page .is-before-personal {
+  background-color: #e5d6b8;
+}
+
+.blogs-calendar-page .badge-actual-upcoming,
+.blogs-calendar-page .is-past-personal {
+  background-color: #eb984e;
+}
+
+.blogs-calendar-page .badge-overdue,
+.blogs-calendar-page .is-past-both {
+  background-color: #d96459;
+}
+
+/* キャプション＆達成状況凡例 */
+.blogs-calendar-page .calendar-caption {
+  margin: 14px 0 16px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #ece7dc;
+  font-size: 12.5px;
+  color: #6b7673;
+}
+
+.blogs-calendar-page .legend-title {
+  margin: 0 0 10px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #295254;
+}
+
+.blogs-calendar-page .legend-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.blogs-calendar-page .legend-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.blogs-calendar-page .legend-pill.is-early-done {
+  background-color: #dcf3e5;
+  color: #1f633b;
+}
+
+.blogs-calendar-page .legend-pill.is-on-time-done {
+  background-color: #dcebf8;
+  color: #245782;
+}
+
+.blogs-calendar-page .legend-pill.is-late-done {
+  background-color: #e6eae9;
+  color: #495250;
+}
+
+.blogs-calendar-page .legend-pill.is-before-personal {
+  background-color: #f6eedc;
+  color: #6e5830;
+}
+
+.blogs-calendar-page .legend-pill.is-past-personal {
+  background-color: #fce8d5;
+  color: #8c4b14;
+}
+
+.blogs-calendar-page .legend-pill.is-past-both {
+  background-color: #fae0dd;
+  color: #8a2c24;
+}
+
+/* 月間の振り返りセクション（カレンダー上部のティール＆ベージュトーンに統一） */
+.blogs-calendar-page .monthly-review-card {
+  background-color: #ffffff;
+  border: 1px solid #e4dfd3;
+  border-radius: 16px;
+  padding: 20px;
+  margin-top: 20px;
+  box-shadow: 0 4px 14px rgba(41, 82, 84, 0.05);
+}
+
+.blogs-calendar-page .review-heading {
+  margin: 0 0 16px;
+  font-size: 18px;
+  font-weight: 700;
+  color: #295254;
+  border-left: 4px solid #8aa792;
+  padding-left: 10px;
+}
+
+.blogs-calendar-page .review-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.blogs-calendar-page .review-stat-box {
+  background-color: #faf8f3;
+  border: 1px solid #ece7dc;
+  border-radius: 12px;
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.blogs-calendar-page .review-stat-number {
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.blogs-calendar-page .review-stat-number.is-total {
+  color: #295254;
+}
+
+.blogs-calendar-page .review-stat-number.is-early {
+  color: #2f6e49;
+}
+
+.blogs-calendar-page .review-stat-number.is-ontime {
+  color: #35688a;
+}
+
+.blogs-calendar-page .review-stat-number.is-late {
+  color: #6b7673;
+}
+
+.blogs-calendar-page .review-stat-label {
+  font-size: 13.5px;
+  color: #525e5b;
+  font-weight: 600;
+}
+
+/* 自分用の期限達成率＋平均日数メッセージ */
+.blogs-calendar-page .achievement-rate-block {
+  background-color: #faf8f3;
+  border: 1px solid #ece7dc;
+  border-radius: 14px;
+  padding: 16px 18px;
+}
+
+.blogs-calendar-page .achievement-rate-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.blogs-calendar-page .achievement-rate-title {
+  margin: 0;
+  font-size: 15.5px;
+  font-weight: 700;
+  color: #295254;
+}
+
+.blogs-calendar-page .achievement-rate-fraction {
+  font-size: 13.5px;
+  color: #5f6d69;
+  font-weight: 600;
+}
+
+.blogs-calendar-page .achievement-rate-value-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.blogs-calendar-page .achievement-rate-percent {
+  font-size: 26px;
+  font-weight: 700;
+  color: #295254;
+  line-height: 1.2;
+}
+
+.blogs-calendar-page .avg-early-message {
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #295254;
+  background-color: #e4f0e7;
+  border: 1px solid #c3dccb;
+  padding: 4px 12px;
+  border-radius: 999px;
+}
+
+.blogs-calendar-page .progress-track {
+  width: 100%;
+  height: 10px;
+  border-radius: 999px;
+  background-color: #e6e2d8;
   overflow: hidden;
-  text-overflow: ellipsis;
-  transition: opacity 0.15s ease;
 }
 
-.blogs-calendar-page .calendar-entry:hover {
-  opacity: 0.85;
+.blogs-calendar-page .progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #295254 0%, #68947b 100%);
+  transition: width 0.25s ease;
 }
 
-/* 期限種別ごとの色分け（entry[:css_class] があればそちらも活用可能） */
-.blogs-calendar-page .calendar-entry.personal-deadline,
-.blogs-calendar-page .calendar-entry.deadline-chip--personal {
-  background-color: #dfece3;
-  color: #2f5e42;
-}
-
-.blogs-calendar-page .calendar-entry.actual-deadline,
-.blogs-calendar-page .calendar-entry.deadline-chip--actual {
-  background-color: #f3e6dc;
-  color: #8f4f32;
-}
-
-/* 日曜・土曜の見出しをさりげなく色分け */
-.blogs-calendar-page .simple-calendar thead th:first-child {
-  color: #9e4b45;
-}
-
-.blogs-calendar-page .simple-calendar thead th:last-child {
-  color: #3b6982;
-}
-
-/* スマホ表示調整 */
 @media (max-width: 640px) {
-  .blogs-calendar-page .calendar-card {
-    padding: 12px 8px;
+  .blogs-calendar-page .monthly-review-card {
+    padding: 14px;
   }
 
-  .blogs-calendar-page .simple-calendar tbody td {
-    height: 78px;
-    padding: 4px;
+  .blogs-calendar-page .review-grid {
+    gap: 10px;
   }
 
-  .blogs-calendar-page .calendar-entry {
-    font-size: 10.5px;
-    padding: 2px 4px;
+  .blogs-calendar-page .review-stat-box {
+    padding: 14px;
+  }
+
+  .blogs-calendar-page .review-stat-number {
+    font-size: 24px;
   }
 }

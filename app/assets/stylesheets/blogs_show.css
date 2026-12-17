@@ -109,6 +109,55 @@
   color: #687572;
 }
 
+/* 自分用期限内達成：早期達成ハイライト */
+.blogs-show-page .early-achievement-card {
+  background-color: #f4fbf6;
+  border: 1px solid #c6e5d0;
+  border-radius: 12px;
+  padding: 16px 18px;
+  margin-bottom: 18px;
+}
+
+.blogs-show-page .early-achievement-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.blogs-show-page .early-task-name {
+  font-size: 15px;
+  font-weight: 700;
+  color: #1f2d29;
+}
+
+.blogs-show-page .early-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background-color: #dcf3e5;
+  color: #1e6b3e;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.blogs-show-page .early-days-number {
+  margin: 2px 0 4px;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #166534;
+}
+
+.blogs-show-page .early-days-caption {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: #1f2d29;
+}
+
 /* 二段階の期限カード */
 .blogs-show-page .deadline-grid {
   display: grid;
@@ -156,7 +205,7 @@
   border: 1px solid #ece7dc;
   border-radius: 12px;
   padding: 14px 16px;
-  margin-bottom: 20px;
+  margin-bottom: 16px;
 }
 
 .blogs-show-page .content-text {
@@ -164,6 +213,56 @@
   font-size: 14.5px;
   color: #263230;
   white-space: pre-wrap;
+}
+
+/* タスク下部：完了時の振り返り一言バナー */
+.blogs-show-page .praise-banner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-radius: 12px;
+  padding: 12px 16px;
+  margin-bottom: 20px;
+  border: 1px solid transparent;
+}
+
+.blogs-show-page .praise-icon {
+  font-size: 18px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.blogs-show-page .praise-text {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+/* 1. 自分用の期限内に完了 */
+.blogs-show-page .praise-banner.is-early {
+  background-color: #f4fbf6;
+  border-color: #c6e5d0;
+}
+.blogs-show-page .praise-banner.is-early .praise-text {
+  color: #166534;
+}
+
+/* 2. 本来の期限内に完了 */
+.blogs-show-page .praise-banner.is-on-time {
+  background-color: #eef5fb;
+  border-color: #c8def2;
+}
+.blogs-show-page .praise-banner.is-on-time .praise-text {
+  color: #245782;
+}
+
+/* 3. 期限超過後に完了 */
+.blogs-show-page .praise-banner.is-late {
+  background-color: #faf8f3;
+  border-color: #e2dac9;
+}
+.blogs-show-page .praise-banner.is-late .praise-text {
+  color: #295254;
 }
 
 /* カード内アクションボタン */

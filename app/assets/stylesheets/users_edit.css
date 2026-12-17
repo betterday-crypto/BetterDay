@@ -1,0 +1,268 @@
+.devise-edit-page,
+.devise-edit-page *,
+.devise-edit-page *::before,
+.devise-edit-page *::after {
+  box-sizing: border-box;
+}
+
+.devise-edit-page {
+  max-width: 760px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 24px 16px 64px;
+  color: #263230;
+  line-height: 1.65;
+}
+
+/* ページ見出し */
+.devise-edit-page .page-header {
+  margin-bottom: 18px;
+}
+
+.devise-edit-page .page-header h1 {
+  margin: 0 0 4px;
+  font-size: 24px;
+  color: #295254;
+}
+
+.devise-edit-page .page-subtitle {
+  margin: 0;
+  font-size: 13.5px;
+  color: #5f6d69;
+}
+
+/* カードセクション */
+.devise-edit-page .card-section {
+  background-color: #ffffff;
+  border: 1px solid #e4dfd3;
+  border-radius: 16px;
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 14px rgba(38, 50, 48, 0.04);
+}
+
+/* エラーメッセージ */
+.devise-edit-page #error_explanation {
+  background-color: #fdf1ef;
+  border: 1px solid #ecc6c1;
+  border-radius: 12px;
+  padding: 12px 16px;
+  margin-bottom: 18px;
+  color: #8f3b34;
+  font-size: 13.5px;
+}
+
+.devise-edit-page #error_explanation h2 {
+  margin: 0 0 6px;
+  font-size: 14px;
+}
+
+.devise-edit-page #error_explanation ul {
+  margin: 0;
+  padding-left: 18px;
+}
+
+/* 入力フィールド */
+.devise-edit-page .field {
+  margin-bottom: 16px;
+}
+
+.devise-edit-page .field-label {
+  display: inline-block;
+  margin-bottom: 6px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #263230;
+}
+
+.devise-edit-page .field-hint {
+  font-size: 12px;
+  color: #5f6d69;
+  margin-left: 4px;
+}
+
+.devise-edit-page .field-subhint {
+  margin: 4px 0 0;
+  font-size: 12px;
+  color: #5f6d69;
+}
+
+.devise-edit-page .form-input,
+.devise-edit-page .form-textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #d7d0c2;
+  border-radius: 10px;
+  background-color: #ffffff;
+  color: #263230;
+  font-size: 14px;
+  font-family: inherit;
+}
+
+.devise-edit-page .form-textarea {
+  min-height: 88px;
+  background-color: #faf8f3;
+  resize: vertical;
+}
+
+.devise-edit-page .form-input:focus,
+.devise-edit-page .form-textarea:focus {
+  outline: none;
+  border-color: #295254;
+  background-color: #ffffff;
+}
+
+/* アイコン画像 */
+.devise-edit-page .avatar-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  background-color: #faf8f3;
+  border: 1px solid #ece7dc;
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+
+.devise-edit-page .avatar-preview {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #8aa792;
+  flex-shrink: 0;
+}
+
+.devise-edit-page .form-file {
+  font-size: 13px;
+  color: #263230;
+}
+
+.devise-edit-page .reconfirmation-note {
+  background-color: #faf8f3;
+  border: 1px solid #e6dfd1;
+  border-radius: 10px;
+  padding: 8px 12px;
+  font-size: 13px;
+  color: #5f6d69;
+  margin-bottom: 16px;
+}
+
+/* パスワード枠 */
+.devise-edit-page .password-group {
+  background-color: #faf8f3;
+  border: 1px solid #e8e2d5;
+  border-left: 4px solid #8aa792;
+  border-radius: 12px;
+  padding: 14px 16px 4px;
+  margin-bottom: 18px;
+}
+
+.devise-edit-page .group-badge {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  color: #295254;
+  background-color: #e6ece7;
+  padding: 2px 9px;
+  border-radius: 999px;
+  margin-bottom: 12px;
+}
+
+.devise-edit-page .password-group .form-input {
+  background-color: #ffffff;
+}
+
+/* 更新ボタン */
+.devise-edit-page .actions {
+  margin-top: 20px;
+}
+
+.devise-edit-page .btn-submit {
+  background-color: #295254;
+  color: #ffffff;
+  border: none;
+  border-radius: 12px;
+  padding: 11px 26px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.devise-edit-page .btn-submit:hover {
+  background-color: #1f4042;
+}
+
+/* アカウント削除エリア */
+.devise-edit-page .danger-zone {
+  border-color: #ead8d5;
+  background-color: #fffdfc;
+}
+
+.devise-edit-page .danger-heading {
+  margin: 0 0 6px;
+  font-size: 17px;
+  color: #8f3b34;
+}
+
+.devise-edit-page .danger-text {
+  margin: 0 0 12px;
+  font-size: 13.5px;
+  color: #5f6d69;
+}
+
+.devise-edit-page .danger-actions form {
+  margin: 0;
+}
+
+.devise-edit-page .btn-danger-action {
+  padding: 9px 16px;
+  border-radius: 10px;
+  background-color: #f6e3e1;
+  color: #8f3b34;
+  border: 1px solid #e3b9b5;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.devise-edit-page .btn-danger-action:hover {
+  background-color: #edd0cd;
+}
+
+/* フッターナビ */
+.devise-edit-page .footer-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.devise-edit-page .btn-secondary-action {
+  display: inline-block;
+  padding: 8px 15px;
+  border-radius: 10px;
+  background-color: #ffffff;
+  color: #295254;
+  border: 1px solid #d5cfc2;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.devise-edit-page .btn-secondary-action:hover {
+  background-color: #faf8f3;
+  border-color: #8aa792;
+}
+
+@media (min-width: 768px) {
+  .devise-edit-page {
+    padding: 32px 24px 72px;
+  }
+
+  .devise-edit-page .card-section {
+    padding: 24px;
+  }
+}

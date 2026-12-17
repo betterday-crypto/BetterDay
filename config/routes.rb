@@ -12,7 +12,9 @@ Rails.application.routes.draw do
       patch :uncomplete
     end
   end
-  devise_for :users
+  devise_for :users, controllers: {
+  registrations: "users/registrations"
+}
   resources :users, only: [:show, :edit, :update]
   resources :tweets, except: [:new] do
     member do

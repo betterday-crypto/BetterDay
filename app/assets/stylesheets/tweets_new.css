@@ -1,0 +1,149 @@
+.tweets-new-page,
+.tweets-new-page *,
+.tweets-new-page *::before,
+.tweets-new-page *::after {
+  box-sizing: border-box;
+}
+
+.tweets-new-page {
+  max-width: 760px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 24px 16px 64px;
+  color: #263230;
+  line-height: 1.65;
+}
+
+/* ページ見出し */
+.tweets-new-page .page-header {
+  margin-bottom: 18px;
+}
+
+.tweets-new-page .page-header h1 {
+  margin: 0 0 4px;
+  font-size: 24px;
+  color: #295254;
+}
+
+.tweets-new-page .page-subtitle {
+  margin: 0;
+  font-size: 13.5px;
+  color: #5f6d69;
+}
+
+/* フォームカード */
+.tweets-new-page .card-section {
+  background-color: #ffffff;
+  border: 1px solid #e4dfd3;
+  border-radius: 16px;
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 14px rgba(38, 50, 48, 0.04);
+}
+
+/* 入力フィールド */
+.tweets-new-page .field {
+  margin-bottom: 16px;
+}
+
+.tweets-new-page .field-label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #263230;
+}
+
+.tweets-new-page .form-input,
+.tweets-new-page .form-textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #d7d0c2;
+  border-radius: 10px;
+  background-color: #ffffff;
+  color: #263230;
+  font-size: 14px;
+  font-family: inherit;
+}
+
+.tweets-new-page .form-textarea {
+  min-height: 96px;
+  background-color: #faf8f3;
+  resize: vertical;
+}
+
+.tweets-new-page .form-input:focus,
+.tweets-new-page .form-textarea:focus {
+  outline: none;
+  border-color: #295254;
+  background-color: #ffffff;
+}
+
+/* 明日のNot To Do */
+.tweets-new-page .not-todo-box {
+  background-color: #faf8f3;
+  border: 1px solid #ece7dc;
+  border-radius: 12px;
+  padding: 14px 16px 16px;
+  margin-bottom: 18px;
+}
+
+.tweets-new-page .not-todo-box .field-label {
+  color: #295254;
+}
+
+.tweets-new-page .not-todo-box .form-input {
+  background-color: #ffffff;
+}
+
+/* IF-THEN まとまり */
+.tweets-new-page .if-then-group {
+  background-color: #faf8f3;
+  border: 1px solid #e8e2d5;
+  border-left: 4px solid #8aa792;
+  border-radius: 12px;
+  padding: 14px 16px 4px;
+  margin-bottom: 18px;
+}
+
+.tweets-new-page .if-then-heading {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  color: #295254;
+  background-color: #e6ece7;
+  padding: 2px 9px;
+  border-radius: 999px;
+  margin-bottom: 12px;
+}
+
+/* 投稿ボタン */
+.tweets-new-page .submit {
+  margin-top: 20px;
+}
+
+.tweets-new-page .btn-submit {
+  background-color: #295254;
+  color: #ffffff;
+  border: none;
+  border-radius: 12px;
+  padding: 11px 26px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.tweets-new-page .btn-submit:hover {
+  background-color: #1f4042;
+}
+
+@media (min-width: 768px) {
+  .tweets-new-page {
+    padding: 32px 24px 72px;
+  }
+
+  .tweets-new-page .card-section {
+    padding: 24px;
+  }
+}

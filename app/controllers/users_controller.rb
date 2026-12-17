@@ -61,10 +61,12 @@ class UsersController < ApplicationController
         @past_tweets = @user.tweets.order(created_at: :desc)
         
     end
+
+    private
+
+    def user_params
+        params.require(:user).permit(:big_goal)
+    end
+
 end
 
-private
-
-def user_params
-  params.require(:user).permit(:big_goal)
-end

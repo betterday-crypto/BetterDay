@@ -21,18 +21,32 @@
       </div>
     </div>
 
+    <% if @blog.personal_deadline_achieved? %>
+      <% early_days = @blog.days_earlier_than_actual %>
+      <div class="early-achievement-card">
+        <div class="early-achievement-top">
+          <span class="early-badge">早期達成！</span>
+        </div>
+        <% if early_days.present? %>
+          <p class="early-days-caption">本来の期限より<%= early_days %>日早く完了！</p>
+        <% else %>
+          <p class="early-days-caption">自分用の期限内に完了！</p>
+        <% end %>
+      </div>
+    <% end %>
+
     <div class="deadline-grid">
       <div class="deadline-box">
         <span class="chip chip--personal">自分用の期限</span>
         <p class="deadline-value">
-          <%= @blog.personal_deadline&.strftime("%Y年%m月%d日 %H:%M") || "未設定" %>
+          <%= @blog.personal_deadline&.strftime("%Y年%m月%d日") || "未設定" %>
         </p>
       </div>
 
       <div class="deadline-box">
         <span class="chip chip--actual">本来の期限</span>
         <p class="deadline-value">
-          <%= @blog.start_time&.strftime("%Y年%m月%d日 %H:%M") || "未設定" %>
+          <%= @blog.start_time&.strftime("%Y年%m月%d日") || "未設定" %>
         </p>
       </div>
     </div>
@@ -41,6 +55,14 @@
       <span class="detail-label">タスクの詳細</span>
       <p class="content-text"><%= @blog.content.present? ? @blog.content : "メモはありません。" %></p>
     </div>
+
+    <% if @blog.completed? %>
+      <% feedback = @blog.completed_feedback %>
+      <div class="praise-banner is-<%= feedback[:type] %>">
+        <span class="praise-icon" aria-hidden="true"><%= feedback[:icon] %></span>
+        <p class="praise-text"><%= feedback[:text] %></p>
+      </div>
+    <% end %>
 
     <div class="card-actions">
       <% if @blog.completed? %>
@@ -52,6 +74,7 @@
       <%= button_to "削除", blog_path(@blog.id), method: :delete, class: "btn-danger-action" %>
     </div>
   </section>
+
 
   <nav class="footer-nav">
     <%= link_to "To Do一覧へ", list_blogs_path, class: "btn-secondary-action" %>

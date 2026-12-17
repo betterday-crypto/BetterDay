@@ -23,14 +23,81 @@
     <%= month_calendar beginning_of_week: :sunday do |date| %>
       <div class="calendar-day-number"><%= date.day %></div>
 
-      <div class="calendar-entries">
+      <div class="calendar-bars">
         <% @blogs.each do |blog| %>
           <% entry = blog.calendar_entry_for(date) %>
           <% if entry.present? %>
-            <%= link_to entry[:label], blog_path(blog.id), class: "calendar-entry #{entry[:css_class]}" %>
+            <%= link_to "",
+                        blog_path(blog.id),
+                        class: "calendar-status-bar #{entry[:css_class]}",
+                        title: entry[:label],
+                        "aria-label": entry[:label] %>
           <% end %>
         <% end %>
       </div>
     <% end %>
+
+    <br>
+
+    <div class="legend-section">
+      <h2 class="legend-title">達成状況</h2>
+      <ul class="legend-list">
+        <li class="legend-pill is-early-done">早期達成</li>
+        <li class="legend-pill is-on-time-done">本来の期限内</li>
+        <li class="legend-pill is-late-done">期限超過後に完了</li>
+        <li class="legend-pill is-before-personal">期限前</li>
+        <li class="legend-pill is-past-personal">自分用期限超過</li>
+        <li class="legend-pill is-past-both">両期限超過</li>
+      </ul>
+    </div>
   </section>
+  
+  <section class="monthly-review-card">
+    <h2 class="review-heading"><%= @month_date.strftime("%B %Y") %> の振り返り</h2>
+
+    <div class="review-grid">
+      <div class="review-stat-box">
+        <span class="review-stat-number is-total"><%= @monthly_review[:completed_count] %></span>
+        <span class="review-stat-label">完了タスク数</span>
+      </div>
+
+      <div class="review-stat-box">
+        <span class="review-stat-number is-early"><%= @monthly_review[:early_count] %></span>
+        <span class="review-stat-label">自分用の期限内に達成</span>
+      </div>
+
+      <div class="review-stat-box">
+        <span class="review-stat-number is-ontime"><%= @monthly_review[:on_time_count] %></span>
+        <span class="review-stat-label">本来の期限内に達成</span>
+      </div>
+
+      <div class="review-stat-box">
+        <span class="review-stat-number is-late"><%= @monthly_review[:late_count] %></span>
+        <span class="review-stat-label">期限超過後に達成</span>
+      </div>
+    </div>
+
+    <div class="achievement-rate-block">
+      <div class="achievement-rate-header">
+        <h3 class="achievement-rate-title">自分用の期限達成率</h3>
+        <span class="achievement-rate-fraction">
+          <%= @monthly_review[:early_count] %> / <%= @monthly_review[:completed_count] %>件
+        </span>
+      </div>
+
+      <div class="achievement-rate-value-row">
+        <span class="achievement-rate-percent"><%= number_with_precision(@monthly_review[:personal_rate], precision: 1) %>%</span>
+        <% if @monthly_review[:avg_days_early].present? %>
+          <p class="avg-early-message">
+            今月は平均<strong><%= @monthly_review[:avg_days_early] %>日</strong>前に完了！
+          </p>
+        <% end %>
+      </div>
+
+      <div class="progress-track">
+        <div class="progress-fill" style="width: <%= [@monthly_review[:personal_rate], 100].min %>%;"></div>
+      </div>
+    </div>
+  </section>
+
 </div>

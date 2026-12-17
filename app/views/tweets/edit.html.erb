@@ -1,24 +1,37 @@
-<h1>Not To Doを編集する</h1>
+<div class="tweets-edit-page">
+  <header class="page-header">
+    <h1>Not To Doを編集する</h1>
+    <p class="page-subtitle">振り返りと「もし〜、代わりに〜」の行動ルールを見直そう</p>
+  </header>
 
-<%= form_for @tweet do |f| %>
+  <section class="card-section">
+    <%= form_for @tweet, html: { class: "tweet-form" } do |f| %>
+      <div class="field">
+        <%= f.label :body, "後悔した出来事", class: "field-label" %>
+        <%= f.text_area :body, class: "form-textarea" %>
+      </div>
 
-  <div class="field">
-    <%= f.label :body, "後悔した出来事" %>
-    <%= f.text_area :body %>
-  </div>
+      <div class="if-then-group">
+        <span class="if-then-heading">If-Then ルール</span>
 
-  <div class="field">
-    <%= f.label :if_action, "もし、" %>
-    <%= f.text_field :if_action %>
-  </div>
+        <div class="field">
+          <%= f.label :if_action, "もし、", class: "field-label""なったら" %>
+          <%= f.text_field :if_action, class: "form-input" %>
+        </div>
 
-  <div class="field">
-    <%= f.label :then_action, "代わりに、" %>
-    <%= f.text_field :then_action %>
-  </div>
+        <div class="field">
+          <%= f.label :then_action, "代わりに、", class: "field-label" %>
+          <%= f.text_field :then_action, class: "form-input" %>
+        </div>
+      </div>
 
-  <%= f.submit "編集内容を保存する" %>
+      <div class="submit">
+        <%= f.submit "編集内容を保存する", class: "btn-submit" %>
+      </div>
+    <% end %>
+  </section>
 
-<% end %>
-
-<%= link_to "Not To Doページへ", tweets_path %>
+  <nav class="footer-nav">
+    <%= link_to "Not To Doページへ", tweets_path, class: "btn-secondary-action" %>
+  </nav>
+</div>

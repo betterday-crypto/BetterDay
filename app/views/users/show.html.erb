@@ -8,8 +8,8 @@
   <div class="profile-top">
     <div class="profile-user">
       <div class="profile-avatar">
-        <% if @user.image.attached? %>
-          <%= image_tag @user.image, class: "profile-avatar-img", alt: "#{@user.name}のアイコン" %>
+        <% if @user.avatar.attached? %>
+          <%= image_tag @user.avatar, class: "profile-avatar-img", alt: "#{@user.name}のアイコン" %>
         <% else %>
           <%= @user.name.present? ? @user.name.slice(0, 1).upcase : "U" %>
         <% end %>

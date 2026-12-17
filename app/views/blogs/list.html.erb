@@ -32,45 +32,39 @@
     <h2 class="section-heading">未完了のタスク</h2>
 
     <% if @incomplete_blogs.any? %>
-      <div class="task-list">
-        <% @incomplete_blogs.each do |blog| %>
-          <div class="task-card incomplete-task">
-            <div class="task-card-top">
-              <h3 class="task-title">
-                <%= blog.title %>
-                <span class="priority-badge priority-badge--<%= blog.priority %>">
-                  優先度：<%= blog.priority_label %>
-                </span>
-              </h3>
+            <div class="task-list">
+              <% @incomplete_blogs.each do |blog| %>
+                <% info = blog.status_info %>
+                <div class="task-card status-<%= info[:key] %>">
+                  <div class="task-card-top">
+                    <h3 class="task-title">
+                      <%= blog.title %>
+                      <span class="priority-badge priority-badge--<%= blog.priority %>">
+                        優先度：<%= blog.priority_label %>
+                      </span>
+                    </h3>
+                    <p class="task-status-note"><%= info[:description] %></p>
+                  </div>
+
+                  <div class="deadline-meta">
+                    <p class="deadline-line">
+                      <span class="chip chip--personal">自分用の期限</span>
+                      <span><%= blog.personal_deadline&.strftime("%Y/%m/%d") || "未設定" %></span>
+                    </p>
+                    <p class="deadline-line">
+                      <span class="chip chip--actual">本来の期限</span>
+                      <span><%= blog.start_time&.strftime("%Y/%m/%d") || "未設定" %></span>
+                    </p>
+                  </div>
+
+                  <div class="task-actions">
+                    <%= button_to "完了", complete_blog_path(blog.id), method: :patch, class: "btn-complete" %>
+                    <%= link_to "詳細", blog_path(blog.id), class: "btn-ghost" %>
+                    <%= link_to "編集", edit_blog_path(blog.id), class: "btn-ghost" %>
+                  </div>
+                </div>
+              <% end %>
             </div>
-
-            <div class="deadline-meta">
-              <p class="deadline-line">
-                <span class="chip chip--personal">自分用の期限</span>
-                <span><%= blog.personal_deadline&.strftime("%Y/%m/%d") || "未設定" %></span>
-              </p>
-              <p class="deadline-line">
-                <span class="chip chip--actual">本来の期限</span>
-                <span><%= blog.start_time&.strftime("%Y/%m/%d") || "未設定" %></span>
-              </p>
-            </div>
-
-            <% if blog.personal_deadline.present? && Time.current > blog.personal_deadline %>
-              <p class="overdue-alert">自分用の期限を過ぎています。</p>
-            <% end %>
-
-            <% if blog.start_time.present? && Time.current > blog.start_time %>
-              <p class="overdue-alert">本来の期限を過ぎています。</p>
-            <% end %>
-
-            <div class="task-actions">
-              <%= button_to "完了", complete_blog_path(blog.id), method: :patch, class: "btn-complete" %>
-              <%= link_to "詳細", blog_path(blog.id), class: "btn-ghost" %>
-              <%= link_to "編集", edit_blog_path(blog.id), class: "btn-ghost" %>
-            </div>
-          </div>
-        <% end %>
-      </div>
     <% else %>
       <p class="empty-text">未完了のタスクはありません。</p>
     <% end %>
@@ -81,33 +75,20 @@
     <h2 class="section-heading">完了済みのタスク</h2>
 
     <% if @completed_blogs.any? %>
-      <div class="task-list">
-        <% @completed_blogs.each do |blog| %>
-          <div class="task-card completed-task">
-            <h3 class="task-title"><%= blog.title %></h3>
-
-            <div class="achievement-badges">
-              <% if blog.personal_deadline_achieved? %>
-                <span class="result-badge result-badge--achieved">自分用の期限：達成</span>
-              <% else %>
-                <span class="result-badge result-badge--unachieved">自分用の期限：未達成</span>
-              <% end %>
-
-              <% if blog.actual_deadline_achieved? %>
-                <span class="result-badge result-badge--achieved">本来の期限：達成</span>
-              <% else %>
-                <span class="result-badge result-badge--unachieved">本来の期限：未達成</span>
-              <% end %>
+        <div class="task-list">
+          <% @completed_blogs.each do |blog| %>
+            <% info = blog.status_info %>
+            <div class="task-card status-<%= info[:key] %>">
+              <h3 class="task-title"><%= blog.title %></h3>
+              <p class="task-status-note"><%= info[:description] %></p>
+              <div class="task-actions">
+                <%= link_to "詳細", blog_path(blog.id), class: "btn-ghost" %>
+                <%= button_to "完了を取り消す", uncomplete_blog_path(blog.id), method: :patch, class: "btn-uncomplete" %>
+              </div>
             </div>
-
-            <div class="task-actions">
-              <%= link_to "詳細", blog_path(blog.id), class: "btn-ghost" %>
-              <%= button_to "完了を取り消す", uncomplete_blog_path(blog.id), method: :patch, class: "btn-uncomplete" %>
-            </div>
-          </div>
-        <% end %>
-      </div>
-    <% else %>
+          <% end %>
+        </div>
+      <% else %>
       <p class="empty-text">完了済みのタスクはありません。</p>
     <% end %>
   </section>

@@ -64,7 +64,7 @@
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 12px;
-  margin-bottom: 22px;
+  margin-bottom: 14px;
 }
 
 .blogs-list-page .summary-item {
@@ -100,6 +100,24 @@
   margin-left: 2px;
 }
 
+/* 上部凡例 */
+.blogs-list-page .legend-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 22px;
+}
+
+.blogs-list-page .legend-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  border: 1px solid transparent;
+}
+
 /* セクションカード */
 .blogs-list-page .card-section {
   background-color: #ffffff;
@@ -128,21 +146,87 @@
 .blogs-list-page .task-card {
   background-color: #faf8f3;
   border: 1px solid #ece7dc;
+  border-left-width: 4px;
   border-radius: 12px;
   padding: 16px;
 }
 
-.blogs-list-page .incomplete-task {
-  border-left: 4px solid #8aa792;
+/* 状態ごとの短い説明文 */
+.blogs-list-page .task-status-note {
+  margin: 2px 0 10px;
+  font-size: 13px;
+  font-weight: 700;
 }
 
-.blogs-list-page .completed-task {
-  background-color: #f6f8f6;
-  border-color: #e1e8e3;
+/* 6段階の色分け（カード＆凡例共通） */
+.blogs-list-page .task-card.status-early-done,
+.blogs-list-page .legend-chip.status-early-done {
+  background-color: #e8f6ed;
+  border-color: #b8dfc6;
+  border-left-color: #79c296;
+  color: #1f633b;
+}
+.blogs-list-page .task-card.status-early-done .task-status-note {
+  color: #1f633b;
+}
+
+.blogs-list-page .task-card.status-on-time-done,
+.blogs-list-page .legend-chip.status-on-time-done {
+  background-color: #e6f1fa;
+  border-color: #bdd7ee;
+  border-left-color: #5a9bd4;
+  color: #245782;
+}
+.blogs-list-page .task-card.status-on-time-done .task-status-note {
+  color: #245782;
+}
+
+.blogs-list-page .task-card.status-late-done,
+.blogs-list-page .legend-chip.status-late-done {
+  background-color: #eef1f0;
+  border-color: #d2d8d6;
+  border-left-color: #9aa5a2;
+  color: #495250;
+}
+.blogs-list-page .task-card.status-late-done .task-status-note {
+  color: #495250;
+}
+
+.blogs-list-page .task-card.status-before-personal,
+.blogs-list-page .legend-chip.status-before-personal {
+  background-color: #faf4e6;
+  border-color: #e7d8b5;
+  border-left-color: #d8c294;
+  color: #6e5830;
+}
+.blogs-list-page .task-card.status-before-personal .task-status-note {
+  color: #6e5830;
+}
+
+.blogs-list-page .task-card.status-past-personal,
+.blogs-list-page .legend-chip.status-past-personal {
+  background-color: #fef0e2;
+  border-color: #f2cca8;
+  border-left-color: #eb984e;
+  color: #8c4b14;
+}
+.blogs-list-page .task-card.status-past-personal .task-status-note {
+  color: #8c4b14;
+}
+
+.blogs-list-page .task-card.status-past-both,
+.blogs-list-page .legend-chip.status-past-both {
+  background-color: #fde8e6;
+  border-color: #efbebb;
+  border-left-color: #d96459;
+  color: #8a2c24;
+}
+.blogs-list-page .task-card.status-past-both .task-status-note {
+  color: #8a2c24;
 }
 
 .blogs-list-page .task-title {
-  margin: 0 0 10px;
+  margin: 0 0 6px;
   font-size: 16px;
   font-weight: 700;
   color: #263230;
@@ -212,17 +296,6 @@
 .blogs-list-page .chip--actual {
   background-color: #f3e6dc;
   color: #8f4f32;
-}
-
-/* 期限超過アラート */
-.blogs-list-page .overdue-alert {
-  margin: 8px 0 0;
-  padding: 6px 10px;
-  border-radius: 8px;
-  background-color: #f4e1df;
-  color: #93423b;
-  font-size: 12.5px;
-  font-weight: 700;
 }
 
 /* 完了済みバッジ */

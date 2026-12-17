@@ -1,22 +1,36 @@
-<h1>BIG GOAL設定</h1>
+<div class="user-goal-page">
+  <header class="page-header">
+    <h1>BIG GOAL設定</h1>
+    <p class="page-subtitle">あなたが一番叶えたい目標は何ですか？</p>
+  </header>
 
-<p>あなたが本当に達成したい目標は何ですか？</p>
+  <section class="card-section">
+    <%= form_for @user, url: user_path(@user.id), method: :patch, html: { class: "goal-form" } do |f| %>
+      <% if @user.errors.any? %>
+        <div class="error-banner">
+          <% @user.errors.full_messages.each do |message| %>
+            <p class="error-text"><%= message %></p>
+          <% end %>
+        </div>
+      <% end %>
 
-<%= form_for @user, url: user_path(@user.id), method: :patch do |f| %>
+      <div class="goal-preview-hint">
+        <span class="goal-tag">MY BIG GOAL</span>
+        <span class="hint-text">カレンダーや一覧の上部に表示される大切な目標です</span>
+      </div>
 
-  <% if @user.errors.any? %>
-    <% @user.errors.full_messages.each do |message| %>
-      <p><%= message %></p>
+      <div class="field">
+        <%= f.label :big_goal, "BIG GOAL", class: "field-label" %>
+        <%= f.text_area :big_goal, rows: 4, placeholder: "達成したい目標を入力してください", class: "form-textarea" %>
+      </div>
+
+      <div class="actions">
+        <%= f.submit "保存する", class: "btn-submit" %>
+      </div>
     <% end %>
-  <% end %>
+  </section>
 
-  <div class="field">
-    <%= f.label :big_goal, "BIG GOAL" %>
-    <%= f.text_area :big_goal, placeholder: "達成したい目標を入力してください" %>
-  </div>
-
-  <%= f.submit "保存する" %>
-
-<% end %>
-
-<%= link_to "マイページへ", user_path(@user.id) %>
+  <nav class="footer-nav">
+    <%= link_to "マイページへ", user_path(@user.id), class: "btn-secondary-action" %>
+  </nav>
+</div>
