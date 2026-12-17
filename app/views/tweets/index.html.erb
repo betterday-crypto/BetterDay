@@ -79,7 +79,7 @@
         <%= f.text_area :reflection, id: "tweet_reflection", class: "form-textarea", placeholder: "自分で入力（明日やめることを入力）" %>
 
         <div class="preset-list">
-          <% ["スマホの使いすぎ", "無意識の間食", "夜更かし", "時間の浪費", "衝動買い"].each do |item| %>
+          <% ["スマホの使いすぎ", "無意識の間食", "衝動買い", "夜更かし", "時間の浪費"].each do |item| %>
             <button type="button" class="preset-btn" data-target="tweet_reflection" data-value="<%= item %>">
               <%= item %>
             </button>
@@ -100,7 +100,7 @@
         <%= f.text_field :then_action, id: "tweet_then_action", class: "form-input", placeholder: "自分で入力、または下から選択" %>
 
         <div class="preset-list">
-          <% ["水を一口飲む", "腹筋10回", "5回深呼吸する", "窓の外を10秒見る", "本を1ページ読む", "好きな曲を一曲", "5分散歩する", "歯を磨く", "口座残高を見る", "1分間目をつむる"].each do |action| %>
+          <% ["水を一口飲む", "腹筋10回", "5回深呼吸する", "窓の外を10秒見る", "口座残高を見る", "好きな曲を1曲", "5分散歩する", "歯を磨く", "スマホの電源を切る", "1分間目をつむる"].each do |action| %>
             <button type="button" class="preset-btn" data-target="tweet_then_action" data-value="<%= action %>">
               <%= action %>
             </button>

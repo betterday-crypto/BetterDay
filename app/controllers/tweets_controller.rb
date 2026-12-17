@@ -71,9 +71,18 @@ class TweetsController < ApplicationController
 
     if @tweet.target_date == Date.current
       @tweet.update!(status: 2)
+
+      tomorrow_tweet = current_user.tweets.find_or_initialize_by(target_date: Date.current + 1)
+      tomorrow_tweet.assign_attributes(
+        reflection: @tweet.reflection,
+        if_action: @tweet.if_action,
+        then_action: @tweet.then_action,
+        status: 0 # 明日分は未記録状態にリセット（初期値がnilなら nil にしてください）
+      )
+      tomorrow_tweet.save!
     end
 
-    redirect_to tweets_path
+    redirect_to tweets_path, notice: "「達成できなかった」を記録し、明日のNot To Doに引き継ぎました！"
   end
 
   
