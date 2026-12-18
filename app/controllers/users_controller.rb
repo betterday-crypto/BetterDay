@@ -60,6 +60,10 @@ class UsersController < ApplicationController
         @tweets = @user.tweets.where(target_date: Date.current)
         @past_tweets = @user.tweets.order(created_at: :desc)
         
+        @due_blogs = current_user.blogs.where(completed_at: nil).select do |blog|
+            (blog.personal_deadline.present? && blog.personal_deadline.to_date <= Date.current) ||
+                (blog.start_time.present? && blog.start_time.to_date <= Date.current)
+        end
     end
 
     private

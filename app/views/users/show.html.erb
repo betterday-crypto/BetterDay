@@ -94,30 +94,45 @@
       </div>
 
       <div class="card-body">
-        <% @blogs.each do |blog| %>
-          <div class="today-task">
+        <% @due_blogs.each do |blog| %>
+          <% both_overdue = blog.personal_deadline.present? && blog.personal_deadline.to_date < Date.current &&
+                            blog.start_time.present? && blog.start_time.to_date < Date.current %>
+
+          <div class="today-task <%= 'is-both-overdue' if both_overdue %>">
             <p class="task-title">
               <%= link_to blog.title, blog_path(blog.id) %>
             </p>
 
             <div class="deadline-list">
-              <% if blog.personal_deadline&.to_date == Date.current %>
-                <p class="personal-task">
-                  自分用の期限（今日）
-                </p>
+              <% if blog.personal_deadline.present? %>
+                <% if blog.personal_deadline.to_date < Date.current %>
+                  <p class="personal-task is-overdue">
+                    自分用の期限（期限切れ：<%= blog.personal_deadline.strftime("%m/%d") %>）
+                  </p>
+                <% elsif blog.personal_deadline.to_date == Date.current %>
+                  <p class="personal-task">
+                    自分用の期限（今日）
+                  </p>
+                <% end %>
               <% end %>
 
-              <% if blog.start_time&.to_date == Date.current %>
-                <p class="actual-task">
-                  本来の期限（今日）
-                </p>
+              <% if blog.start_time.present? %>
+                <% if blog.start_time.to_date < Date.current %>
+                  <p class="actual-task is-overdue">
+                    本来の期限（期限切れ：<%= blog.start_time.strftime("%m/%d") %>）
+                  </p>
+                <% elsif blog.start_time.to_date == Date.current %>
+                  <p class="actual-task">
+                    本来の期限（今日）
+                  </p>
+                <% end %>
               <% end %>
             </div>
           </div>
         <% end %>
 
-        <% if @blogs.empty? %>
-          <p class="empty-message">今日が期限のタスクはありません。</p>
+        <% if @due_blogs.empty? %>
+          <p class="empty-message">今日が期限・期限切れのタスクはありません。</p>
         <% end %>
       </div>
     </section>

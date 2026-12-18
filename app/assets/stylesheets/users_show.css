@@ -382,6 +382,21 @@
   color: #8f4f32;
 }
 
+.today-task .is-overdue {
+  color: #8f3b34;
+  background-color: #fdf1ef;
+  border: 1px solid #ecc6c1;
+  border-radius: 6px;
+  padding: 2px 8px;
+  font-weight: 700;
+  display: inline-block;
+}
+
+/* 両方の期限が切れているToDoの左側の線の色 */
+.users-show-page .today-task.is-both-overdue {
+  border-left-color: #c86b64; /* お好みの色コードに変えてOKです */
+}
+
 /* 直近のタスク */
 .users-show-page .upcoming-grid {
   display: grid;

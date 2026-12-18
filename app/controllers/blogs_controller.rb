@@ -36,6 +36,7 @@ class BlogsController < ApplicationController
       personal_rate: personal_rate,
       avg_days_early: avg_days_early
     }
+    
   end
 
   def new
