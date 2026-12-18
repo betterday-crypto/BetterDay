@@ -385,7 +385,6 @@
 .today-task .is-overdue {
   color: #8f3b34;
   background-color: #fdf1ef;
-  border: 1px solid #ecc6c1;
   border-radius: 6px;
   padding: 2px 8px;
   font-weight: 700;
