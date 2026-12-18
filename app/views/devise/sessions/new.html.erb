@@ -1,26 +1,35 @@
-<h2>Log in</h2>
+<div class="devise-login-page">
+  <header class="page-header">
+    <h1>Log in</h1>
+    <p class="page-subtitle">アカウントにログインしよう</p>
+  </header>
 
-<%= form_for(resource, as: resource_name, url: session_path(resource_name)) do |f| %>
-  <div class="field">
-    <p><%= f.label :email %></p>
-    <p><%= f.email_field :email, autofocus: true, autocomplete: "email" %></p>
-  </div>
+  <section class="card-section">
+    <%= form_for(resource, as: resource_name, url: session_path(resource_name), html: { class: "login-form" }) do |f| %>
+      <div class="field">
+        <%= f.label :email, class: "field-label" %>
+        <%= f.email_field :email, autofocus: true, autocomplete: "email", class: "form-input" %>
+      </div>
 
-  <div class="field">
-    <p><%= f.label :password %></p>
-    <p><%= f.password_field :password, autocomplete: "current-password" %></p>
-  </div>
+      <div class="field">
+        <%= f.label :password, class: "field-label" %>
+        <%= f.password_field :password, autocomplete: "current-password", class: "form-input" %>
+      </div>
 
-  <% if devise_mapping.rememberable? %>
-    <div class="field">
-      <p><%= f.check_box :remember_me %></p>
-      <p><%= f.label :remember_me %></p>
-    </div>
-  <% end %>
+      <% if devise_mapping.rememberable? %>
+        <div class="field remember-field">
+          <%= f.check_box :remember_me, class: "form-checkbox" %>
+          <%= f.label :remember_me, class: "checkbox-label" %>
+        </div>
+      <% end %>
 
-  <div class="actions">
-    <%= f.submit "Log in" %>
-  </div>
-<% end %>
+      <div class="actions">
+        <%= f.submit "Log in", class: "btn-submit" %>
+      </div>
+    <% end %>
+  </section>
 
-<%= render "devise/shared/links" %>
+  <nav class="footer-nav">
+    <%= render "devise/shared/links" %>
+  </nav>
+</div>

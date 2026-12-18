@@ -1,0 +1,151 @@
+.devise-login-page,
+.devise-login-page *,
+.devise-login-page *::before,
+.devise-login-page *::after {
+  box-sizing: border-box;
+}
+
+.devise-login-page {
+  max-width: 520px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 24px 16px 64px;
+  color: #263230;
+  line-height: 1.65;
+}
+
+/* ページ見出し */
+.devise-login-page .page-header {
+  margin-bottom: 18px;
+}
+
+.devise-login-page .page-header h1 {
+  margin: 0 0 4px;
+  font-size: 24px;
+  color: #295254;
+}
+
+.devise-login-page .page-subtitle {
+  margin: 0;
+  font-size: 13.5px;
+  color: #5f6d69;
+}
+
+/* カードセクション */
+.devise-login-page .card-section {
+  background-color: #ffffff;
+  border: 1px solid #e4dfd3;
+  border-radius: 16px;
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 14px rgba(38, 50, 48, 0.04);
+}
+
+/* 入力フィールド */
+.devise-login-page .field {
+  margin-bottom: 16px;
+}
+
+.devise-login-page .field-label {
+  display: inline-block;
+  margin-bottom: 6px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #263230;
+}
+
+.devise-login-page .form-input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #d7d0c2;
+  border-radius: 10px;
+  background-color: #ffffff;
+  color: #263230;
+  font-size: 14px;
+  font-family: inherit;
+}
+
+.devise-login-page .form-input:focus {
+  outline: none;
+  border-color: #295254;
+  background-color: #ffffff;
+}
+
+/* Remember me チェックボックス */
+.devise-login-page .remember-field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+  margin-bottom: 18px;
+}
+
+.devise-login-page .form-checkbox {
+  width: 16px;
+  height: 16px;
+  accent-color: #295254;
+  cursor: pointer;
+}
+
+.devise-login-page .checkbox-label {
+  font-size: 13.5px;
+  color: #5f6d69;
+  cursor: pointer;
+}
+
+/* ログインボタン */
+.devise-login-page .actions {
+  margin-top: 20px;
+}
+
+.devise-login-page .btn-submit {
+  width: 100%;
+  background-color: #295254;
+  color: #ffffff;
+  border: none;
+  border-radius: 12px;
+  padding: 12px 26px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.devise-login-page .btn-submit:hover {
+  background-color: #1f4042;
+}
+
+/* フッターナビ (devise/shared/links 用) */
+.devise-login-page .footer-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.devise-login-page .footer-nav a {
+  display: inline-block;
+  padding: 8px 15px;
+  border-radius: 10px;
+  background-color: #ffffff;
+  color: #295254;
+  border: 1px solid #d5cfc2;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.devise-login-page .footer-nav a:hover {
+  background-color: #faf8f3;
+  border-color: #8aa792;
+}
+
+@media (min-width: 768px) {
+  .devise-login-page {
+    padding: 32px 24px 72px;
+  }
+
+  .devise-login-page .card-section {
+    padding: 28px 24px;
+  }
+}
